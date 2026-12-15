@@ -1,17 +1,29 @@
-# CaseOS v0.1
-Local legal research prototype. Python 3.10+.
+# CaseOS v0.2 — evidence-first legal research
 
+Public-data research prototype, not legal advice. No fictional judgments in application data. Do not use with confidential user information or launch commercially yet.
+
+## Deploy to Vercel
+1. Extract this ZIP. Upload **the contents of the extracted folder** to your GitHub repository root, including app.py, index.html, requirements.txt, and vercel.json. Commit on the default branch. Do not upload only the ZIP or any secrets.
+2. Import your repository at https://vercel.com/new. Framework FastAPI, root directory ./, defaults for build/install/output. Redeploy if updating an existing project.
+3. Open the assigned URL. Visit /api/health (local service only), /api/provider-check (live provider probe), and /api/config. Use the Check provider connection button in the app.
+4. Search public keywords, e.g. anticipatory bail, then Build evidence brief. Kanoon.dev indexes Supreme Court and limited Gujarat High Court judgments; no API key needed.
+5. Optional AI: create a Gemini key at https://aistudio.google.com/apikey. In Vercel Settings > Environment Variables add GEMINI_API_KEY and GEMINI_MODEL (a currently available generateContent model ID; code defaults to gemini-2.5-flash). Redeploy. Enable the optional AI checkbox. Free quota and model availability vary. For public deployment restrict access and configure rate limits before enabling paid or quota-bearing AI.
+
+## Local setup
+Python 3.10+.
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app:app --host 127.0.0.1 --port 8000
 ```
-Open http://localhost:8000. Windows activation: `.venv\Scripts\activate`.
-Docker alternative: `docker build -t caseos .` then `docker run --rm -p 127.0.0.1:8000:8000 caseos`.
+Open http://localhost:8000 (not index.html directly). To enable AI locally, export GEMINI_API_KEY and GEMINI_MODEL in the shell before starting; .env.example is illustrative, not auto-loaded. Docker alternative: docker build -t caseos . ; docker run --rm -p 127.0.0.1:8000:8000 caseos.
 
-Enter private notes separately from public keywords. Explicitly approve the public query before it is sent to Kanoon.dev. The service logs search requests; never send confidential facts. Notes are held in the browser tab and can be exported locally as JSON. The app uses no paid LLM, no fake cases, and no API key. Internet connectivity required. Provider docs: https://api.kanoon.dev/ ; coverage: https://api.kanoon.dev/v1/coverage. Source attribution appears in the case viewer; underlying dataset CC BY 4.0. Verify provider terms before commercial use.
+## Features and architecture
+Search provider -> retrieve up to four documents concurrently -> rank page chunks using BM25-style lexical retrieval -> optional Gemini synthesis -> validate evidence IDs -> show original page extracts and PDF links. This is basic retrieval-augmented generation, not semantic/vector retrieval. Citation ID validation does NOT establish that the cited passage entails the claim. Read original documents, verify subsequent treatment, jurisdiction and applicable law with an advocate. Extracted text may be erroneous; passages can include party submissions. Statute endpoint /api/statute/{act}/{section} supports only the provider's indexed acts. No automatic legal validity checks. No win scores. Private notes remain in browser memory; export locally. Search terms and optionally public excerpts leave the browser; provider logs queries. Never enter confidential facts in search terms. No automatic user-fact processing. No persistent cloud storage or authentication wired up.
 
-The extractor uses keyword and phrase heuristics to find possible reasoning, disposition and evidence passages. It is NOT a legal outcome model, does not establish holdings, and does not verify subsequent treatment or current law. Original PDFs must be reviewed. No automated personalized legal advice or win probability. No authentication or production security; run locally only. No live provider test possible in build environment (DNS unavailable). Tests use mocked responses only. No full browser or Docker build test performed.
+## Optional database preparation
+supabase_schema.sql creates an owner-only workspace table with RLS for future authenticated integration. It is not required for deployment and has not been run against Supabase. Do not add a service-role key to browser code. Authentication, persistence, semantic embeddings, all-court ingestion, lawyer evaluation and commercial controls remain future work.
 
-Next: advocate-reviewed evaluation, hybrid retrieval, source-validated LLM synthesis, statute versioning, citation graph, access controls and privacy review.
+## Testing
+`python -m unittest discover -v` runs local tests using synthetic mock provider responses; fixtures are not displayed to users. JavaScript syntax checked. Live provider access failed in build environment (DNS). Gemini, Vercel deployment, database and browser interactions have not been live-tested. See provider docs https://api.kanoon.dev/ and Vercel docs https://vercel.com/docs/frameworks/backend/fastapi. Underlying judgment data CC BY 4.0; keep source attribution and check provider terms, privacy law and professional-practice restrictions before commercial use.
