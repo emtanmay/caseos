@@ -4,7 +4,7 @@ from pathlib import Path
 import httpx, re
 from collections import Counter
 from providers import cc_search, cc_case, cc_fetch
-app=FastAPI(title='CaseOS',version='0.6')
+app=FastAPI(title='CaseOS',version='0.7')
 BASE='https://api.kanoon.dev/v1'
 async def fetch(path,params=None):
     try:
@@ -82,7 +82,7 @@ async def secure_headers(request, call_next):
 
 @app.get('/api/config')
 def config():
-    return {'ai_configured':bool(os.getenv('GEMINI_API_KEY')),'storage':'browser session only','coverage':'Provider-dependent; incomplete','model':os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite')}
+    return {'ai_configured':bool(os.getenv('GEMINI_API_KEY')),'version':'0.7','storage':'browser session only','coverage':'Provider-dependent; incomplete','model':os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite')}
 
 @app.get('/api/provider-check')
 async def provider_check():
@@ -189,3 +189,4 @@ async def research(req:ResearchRequest):
 
 from focused import router as focused_router
 app.include_router(focused_router)
+
