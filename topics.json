@@ -1,10 +1,354 @@
 {
- "salary":{"label":"Unpaid salary or dismissal","terms":["salary","wages","employer","employment","fired","terminated","termination","job","layoff","वेतन","नौकरी"],"queries":["non payment of salary employment wages","wrongful termination unpaid remuneration"],"questions":["Employment agreement or appointment letter","Salary slips and bank statements","Written requests for payment or termination notice"],"route":"Employment status, workplace location and contract terms can affect the appropriate forum."},
- "rent":{"label":"Rent or security deposit","terms":["landlord","tenant","rent","deposit","eviction","lease","किराया","मकान"],"queries":["tenant refund security deposit rental agreement","lease security deposit recovery landlord"],"questions":["Rental agreement and deposit payment receipt","Proof of rent paid and property handover","Written reasons for withholding the deposit"],"route":"Rental law and the appropriate forum vary by state and agreement."},
- "consumer":{"label":"Refund or consumer complaint","terms":["refund","consumer","defective","warranty","product","delivery","order","service","online shopping","रिफंड","खराब"],"queries":["consumer complaint deficiency in service refund","consumer protection defective goods compensation"],"questions":["Invoice or payment confirmation","Complaint correspondence and refund policy","Evidence of defect or service failure"],"route":"Consumer status, the nature of the transaction and applicable deadlines need review."},
- "loan":{"label":"Loan or recovery dispute","terms":["loan","lender","bank","emi","borrow","debt","cheque","ऋण","कर्ज"],"queries":["loan recovery debt repayment dispute","cheque dishonour legally enforceable debt"],"questions":["Loan agreement or transaction records","Repayment receipts and bank statements","Any demand notice and dates of delivery"],"route":"Recovery procedures depend on the transaction, documents and notice requirements."},
- "property":{"label":"Property or inheritance","terms":["property","inheritance","partition","land","ownership","will","title deed","जमीन","संपत्ति"],"queries":["property title ownership partition dispute","civil suit property possession documentary evidence"],"questions":["Title deeds or registration documents","Relevant family or transfer records","Possession and correspondence records"],"route":"State law, title history and the nature of the relief can affect the assessment."},
- "family":{"label":"Family or maintenance","terms":["divorce","maintenance","custody","marriage","spouse","alimony","तलाक","भरण"],"queries":["family court maintenance matrimonial dispute","maintenance petition income evidence"],"questions":["Relevant marriage or family records","Income and expense records where relevant","Existing orders or notices"],"route":"Personal law, jurisdiction and existing orders may be material. Seek advocate review."},
- "criminal":{"label":"Police complaint or criminal matter","terms":["fir","police","arrest","bail","criminal","accused","assault","threat","गिरफ्तार","पुलिस","जमानत"],"queries":["criminal proceedings bail evidence court","criminal complaint procedural safeguards"],"questions":["FIR or complaint copy if available","Court notices and dates","Existing orders and advocate contact details"],"route":"If arrested, facing immediate danger or a deadline, contact an advocate or legal aid promptly; do not rely on this tool."},
- "contract":{"label":"Contract or payment dispute","terms":["contract","invoice","breach","agreement","payment","business","freelance","अनुबंध"],"queries":["breach of contract recovery of money evidence","civil suit contractual payment dispute"],"questions":["Signed agreement and relevant terms","Invoices and payment records","Written communications about the dispute"],"route":"Contract terms, jurisdiction, limitation and dispute resolution clauses need review."}
+  "salary": {
+    "label": "Unpaid salary or dismissal",
+    "terms": [
+      "salary",
+      "wages",
+      "employer",
+      "employment",
+      "fired",
+      "terminated",
+      "termination",
+      "job",
+      "layoff",
+      "वेतन",
+      "नौकरी"
+    ],
+    "queries": [
+      "non payment of salary employment wages",
+      "wrongful termination unpaid remuneration"
+    ],
+    "questions": [
+      "Employment agreement or appointment letter",
+      "Salary slips and bank statements",
+      "Written requests for payment or termination notice"
+    ],
+    "route": "Employment status, workplace location and contract terms can affect the appropriate forum."
+  },
+  "rent": {
+    "label": "Rent or security deposit",
+    "terms": [
+      "landlord",
+      "tenant",
+      "rent",
+      "deposit",
+      "eviction",
+      "lease",
+      "किराया",
+      "मकान"
+    ],
+    "queries": [
+      "tenant refund security deposit rental agreement",
+      "lease security deposit recovery landlord"
+    ],
+    "questions": [
+      "Rental agreement and deposit payment receipt",
+      "Proof of rent paid and property handover",
+      "Written reasons for withholding the deposit"
+    ],
+    "route": "Rental law and the appropriate forum vary by state and agreement."
+  },
+  "consumer": {
+    "label": "Refund or consumer complaint",
+    "terms": [
+      "refund",
+      "consumer",
+      "defective",
+      "warranty",
+      "product",
+      "delivery",
+      "order",
+      "service",
+      "online shopping",
+      "रिफंड",
+      "खराब"
+    ],
+    "queries": [
+      "consumer complaint deficiency in service refund",
+      "consumer protection defective goods compensation"
+    ],
+    "questions": [
+      "Invoice or payment confirmation",
+      "Complaint correspondence and refund policy",
+      "Evidence of defect or service failure"
+    ],
+    "route": "Consumer status, the nature of the transaction and applicable deadlines need review."
+  },
+  "loan": {
+    "label": "Loan or recovery dispute",
+    "terms": [
+      "loan",
+      "lender",
+      "bank",
+      "emi",
+      "borrow",
+      "debt",
+      "cheque",
+      "ऋण",
+      "कर्ज"
+    ],
+    "queries": [
+      "loan recovery debt repayment dispute",
+      "cheque dishonour legally enforceable debt"
+    ],
+    "questions": [
+      "Loan agreement or transaction records",
+      "Repayment receipts and bank statements",
+      "Any demand notice and dates of delivery"
+    ],
+    "route": "Recovery procedures depend on the transaction, documents and notice requirements."
+  },
+  "property": {
+    "label": "Property or inheritance",
+    "terms": [
+      "property",
+      "inheritance",
+      "partition",
+      "land",
+      "ownership",
+      "will",
+      "title deed",
+      "जमीन",
+      "संपत्ति"
+    ],
+    "queries": [
+      "property title ownership partition dispute",
+      "civil suit property possession documentary evidence"
+    ],
+    "questions": [
+      "Title deeds or registration documents",
+      "Relevant family or transfer records",
+      "Possession and correspondence records"
+    ],
+    "route": "State law, title history and the nature of the relief can affect the assessment."
+  },
+  "family": {
+    "label": "Family or maintenance",
+    "terms": [
+      "divorce",
+      "maintenance",
+      "custody",
+      "marriage",
+      "spouse",
+      "alimony",
+      "तलाक",
+      "भरण"
+    ],
+    "queries": [
+      "family court maintenance matrimonial dispute",
+      "maintenance petition income evidence"
+    ],
+    "questions": [
+      "Relevant marriage or family records",
+      "Income and expense records where relevant",
+      "Existing orders or notices"
+    ],
+    "route": "Personal law, jurisdiction and existing orders may be material. Seek advocate review."
+  },
+  "criminal": {
+    "label": "Police complaint or criminal matter",
+    "terms": [
+      "fir",
+      "police",
+      "arrest",
+      "bail",
+      "criminal",
+      "accused",
+      "assault",
+      "threat",
+      "गिरफ्तार",
+      "पुलिस",
+      "जमानत"
+    ],
+    "queries": [
+      "criminal proceedings bail evidence court",
+      "criminal complaint procedural safeguards"
+    ],
+    "questions": [
+      "FIR or complaint copy if available",
+      "Court notices and dates",
+      "Existing orders and advocate contact details"
+    ],
+    "route": "If arrested, facing immediate danger or a deadline, contact an advocate or legal aid promptly; do not rely on this tool."
+  },
+  "contract": {
+    "label": "Contract or payment dispute",
+    "terms": [
+      "contract",
+      "invoice",
+      "breach",
+      "agreement",
+      "payment",
+      "business",
+      "freelance",
+      "अनुबंध"
+    ],
+    "queries": [
+      "breach of contract recovery of money evidence",
+      "civil suit contractual payment dispute"
+    ],
+    "questions": [
+      "Signed agreement and relevant terms",
+      "Invoices and payment records",
+      "Written communications about the dispute"
+    ],
+    "route": "Contract terms, jurisdiction, limitation and dispute resolution clauses need review."
+  },
+  "cyber": {
+    "label": "Online or UPI fraud",
+    "terms": [
+      "upi",
+      "cyber",
+      "scam",
+      "phishing",
+      "fraud",
+      "otp",
+      "ऑनलाइन धोखाधड़ी",
+      "ठगी",
+      "dhokha"
+    ],
+    "queries": [
+      "online financial fraud unauthorized bank transfer recovery",
+      "cyber fraud bank liability digital payment"
+    ],
+    "questions": [
+      "Transaction reference and bank statement",
+      "Screenshots and complaint acknowledgement",
+      "Dates and bank communications"
+    ],
+    "route": "Contact your bank and cybercrime reporting promptly if funds were stolen."
+  },
+  "cheque": {
+    "label": "Cheque dishonour",
+    "terms": [
+      "cheque bounce",
+      "cheque dishonour",
+      "bounced cheque",
+      "चेक बाउंस"
+    ],
+    "queries": [
+      "cheque dishonour legally enforceable debt notice",
+      "negotiable instruments cheque dishonour compensation"
+    ],
+    "questions": [
+      "Cheque and return memo",
+      "Demand notice and delivery dates",
+      "Underlying transaction records"
+    ],
+    "route": "Notice and filing deadlines may matter. Have an advocate check them promptly."
+  },
+  "road": {
+    "label": "Traffic challan or vehicle accident",
+    "terms": [
+      "challan",
+      "traffic",
+      "accident",
+      "vehicle",
+      "driving",
+      "motor",
+      "चालान",
+      "दुर्घटना",
+      "गाड़ी"
+    ],
+    "queries": [
+      "traffic challan motor vehicles offence contest",
+      "motor accident compensation negligence insurance"
+    ],
+    "questions": [
+      "Challan or accident report",
+      "Vehicle and insurance documents",
+      "Photos, medical or repair records"
+    ],
+    "route": "Virtual Courts may cover some challans; accident compensation may involve a Motor Accident Claims Tribunal."
+  },
+  "civic": {
+    "label": "Government notice or civic dispute",
+    "terms": [
+      "government",
+      "municipal",
+      "pollution",
+      "nuisance",
+      "writ",
+      "pil",
+      "public authority",
+      "सरकारी",
+      "नगर निगम",
+      "प्रदूषण"
+    ],
+    "queries": [
+      "administrative notice judicial review writ petition",
+      "municipal authority public nuisance due process"
+    ],
+    "questions": [
+      "Notice or official order",
+      "Relevant dates and correspondence",
+      "Prior complaints and responses"
+    ],
+    "route": "Administrative remedies or writ jurisdiction depend on the authority and issue."
+  },
+  "builder": {
+    "label": "Builder delay or real estate complaint",
+    "terms": [
+      "builder",
+      "rera",
+      "flat delay",
+      "possession delay",
+      "बिल्डर"
+    ],
+    "queries": [
+      "real estate builder delay possession refund rera",
+      "homebuyer delay compensation consumer commission"
+    ],
+    "questions": [
+      "Builder agreement and payment receipts",
+      "Promised possession date and communications",
+      "Project registration and notices"
+    ],
+    "route": "State RERA or a consumer forum may be relevant; eligibility and overlapping remedies need review."
+  },
+  "insurance": {
+    "label": "Insurance or medical service dispute",
+    "terms": [
+      "insurance",
+      "hospital",
+      "medical negligence",
+      "claim rejected",
+      "बीमा",
+      "अस्पताल"
+    ],
+    "queries": [
+      "insurance claim repudiation consumer deficiency service",
+      "medical negligence consumer compensation evidence"
+    ],
+    "questions": [
+      "Policy or treatment records",
+      "Written rejection or complaint",
+      "Payment records and expert records if relevant"
+    ],
+    "route": "Insurance grievance or consumer remedies depend on facts and eligibility."
+  },
+  "dealer": {
+    "label": "Vehicle service or warranty dispute",
+    "terms": [
+      "dealership",
+      "dealer repair",
+      "car service",
+      "car repair",
+      "vehicle warranty",
+      "service centre",
+      "service center",
+      "car warranty",
+      "कार सर्विस"
+    ],
+    "queries": [
+      "car dealer warranty repairs deficiency in service",
+      "defective car authorised dealer service repair compensation"
+    ],
+    "questions": [
+      "Service invoices and payment receipts",
+      "Job cards and dates of repeat repairs",
+      "Warranty terms and messages about the fault"
+    ],
+    "route": "Compare the warranty terms with the work recorded on each job card."
+  }
 }

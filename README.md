@@ -1,37 +1,24 @@
-# CaseOS v0.7 — Legal research workspace
+# CaseOS v0.7 — Citizen-first legal guide
 
-A focused, single-action Indian legal research prototype. Describe an issue, optionally change the detected topic, and select **Understand my case**. Topic detection is a browser-local keyword heuristic, not AI legal reasoning. The original description is not sent to the backend; only preset public legal queries (or user-entered general terms for Other) are transmitted. Do not enter confidential data. Reports are topic-level research, not personalized legal opinions.
+Start with your situation, not a legal classification. The professional workspace with follow-ups remains available at `/workspace`.
 
-## Deploy to your existing Vercel project
+Production entry points: `/` for the citizen guide, `/workspace` for professional research. Check `/api/config` for edition Universal. Vehicle service complaints use dedicated warranty and dealer searches.
 
-1. Extract the ZIP. Upload the files inside the ZIP to the root of the existing GitHub repository (not a nested folder). Replace app.py, index.html and providers.py; add focused.py and topics.json. Keep the remaining configuration and tests.
-2. Commit to the production branch. Check the newest deployment has that commit. Open the production domain, not an older deployment URL.
-3. Verify `/openapi.json` reports version `0.7`. `/api/config` shows the configured model, not whether its key is valid.
-4. No new credentials are required. Existing GEMINI_API_KEY and GEMINI_MODEL variables are optional. AI summaries are drafts, disabled automatically when no evidence exists. The site remains usable when AI fails. Use a supported model in your account. Do not publish API keys.
+## Deploy
 
-## Local run
+Replace the files in the existing GitHub repository with the contents of this archive (root level, including `universal.py`, `focused.py`, `topics.json`, `workspace.html`). Vercel FastAPI configuration is included. In Vercel Settings → Environment Variables set `GEMINI_API_KEY` and a working `GEMINI_MODEL` for Production. Redeploy, open the production domain, and confirm `/openapi.json` has version `0.7`. `/api/config` reports model and key presence, not key validity. `/api/provider-check` probes judgment providers. Do not commit an actual key.
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m uvicorn app:app --reload
-```
+Local: `pip install -r requirements.txt`, then `uvicorn app:app --reload`. Tests: `python -m unittest discover -v`.
 
-Open http://127.0.0.1:8000. Run `python -m unittest discover -v` for local tests.
+## What's included
+- Three optional role choices: defence, claim, prevention. English/Hindi/Hinglish keyword-based topic detection; eight optional everyday issue tiles and specific topic chips for correction. Short/uncertain descriptions trigger optional three-question chips. Long recognized stories can go directly to research. Classification is heuristic, not comprehensive.
+- Typed text is browser-only; public topic queries go to the judgment providers. Speech recognition uses the browser's implementation and may transmit audio to its speech service. Photo transcription uses Gemini with explicit consent; JPEG/PNG/WebP up to 2 MB. Review transcription and redact confidential material before upload.
+- Five report blocks: stakes, next steps, similar judgments, evidence checklist, official support routes. Five risk layouts, including hybrid. Entered amount is explicitly a user-provided amount, not an estimated award. Unverified jail terms, fines, bail, custody, maintenance and compensation stay unknown. Forum suggestions are conditional.
+- Multi-provider retrieval using the existing Courts & Cases and Kanoon.dev adapters: up to 50 listings and bounded evidence retrieval. Added topics for cyber fraud, cheque dishonour, roads, civic issues, builders and insurance. No new independent corpus imported. Actual availability is provider-dependent. AI findings are draft summaries, not verified legal conclusions. Relief/adverse panels require citation IDs referencing full-text passages; even those require human verification. Outcome-only excerpts do not establish reasons.
+- English UI, Simple/Court modes, optional regional-language speech and AI translation of report blocks. Device/browser voice support varies. Translation requires consent, Gemini availability, and may contain errors; original source controls. This is not a fully localized UI. Court mode exposes original evidence context, section/article mentions where present, and source coverage; it does not certify the applicable law or forum.
+- Official legal aid, Lok Adalat/mediation, traffic Virtual Courts, cybercrime, and e-filing links. Eligibility is not determined. Legal aid: https://nalsa.gov.in/legal-aid/ ; NALSA FAQ: https://nalsa.gov.in/faqs/ ; Virtual Courts: https://vcourts.gov.in/ ; cybercrime: https://cybercrime.gov.in/ ; e-filing: https://filing.ecourts.gov.in/ ; India Code: https://www.indiacode.nic.in/ .
 
-## Data and limitations
+## Tests and production limitations
+39 backend unit/integration tests, JavaScript syntax validation, and Chromium DOM interaction checks using mocked API data (not live provider calls). Browser network access was blocked in the test environment, so browser checks injected local fixtures. Live API keys, microphone recognition, regional speech voices, and real photo transcription remain unverified. No real legal data is included in test fixtures.
 
-- Two related queries for each preset legal topic, searched across Courts & Cases and Kanoon.dev. Courts & Cases caps search at ten results per call; Kanoon requests twenty. Up to fifty distinct case listings are displayed, depending on provider response and overlap. Up to four cases per provider are inspected for available evidence; listings without retrieved excerpts are labelled accordingly.
-- No new corpus was downloaded or indexed. Coverage is still limited by the two providers and their rate limits. A separate archive index using the CC BY 4.0 AWS Supreme Court and High Court datasets is a future expansion. Provider docs: https://courtsandcases.com/developers.html and https://api.kanoon.dev/.
-- Search and provider errors are handled without generating fictitious cases. Outcome excerpts are not full judicial reasoning. Full-text passages are machine extracted and ranked lexically. Cross-provider deduplication uses title, court and date where all are supplied; it is imperfect.
-- AI citation IDs are checked but the cited text may not substantiate a claim. The system does not verify whether law is current, precedents binding, or a case factually comparable. Do not rely on the product for deadlines or legal advice. Advocate review and production privacy/security, access controls, rate limiting and service terms review remain necessary.
-- Existing v0.4 endpoints are retained for compatibility. The redesigned frontend uses POST /api/understand. Local tests use synthetic mocked fixtures, not real-case claims. Live external requests could not be tested due to DNS restrictions in the development environment.
-- Vercel Hobby is for personal noncommercial use; check applicable plan and provider terms before launching commercially.
-
-## v0.6 workspace
-Adds sidebar navigation, tab-local matters and saved research, editable request-letter template and local line-based document comparison. No persistent storage, AI drafting, conversational follow-ups or new judgment corpus. Existing provider and Gemini configuration unchanged. Browser interaction and live APIs not verified.
-
-
-## v0.7 follow-up research
-Follow-up questions reuse the selected legal topic, query both providers again, and retain report history in the browser tab. Preset questions cover evidence, court reasoning, objections and remedies. Custom general questions require confirmation before sending to external providers. No confidential narrative is sent. Existing limitations and AI/provider configuration remain unchanged.
+Before public launch: add authentication, per-user rate limits and abuse controls to protect API quota; obtain privacy/legal review and suitable data-processing terms before allowing confidential documents; add verified statute versions and jurisdiction/limitation rules, advocate-reviewed risk assessment, multilingual usability tests, secure storage if needed, and an independent judgment corpus. Never treat this app as a substitute for legal counsel. No legal outcome or eligibility is guaranteed.
