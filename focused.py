@@ -1,4 +1,5 @@
 """Bounded multi-provider research; no raw personal narratives leave browser."""
+from laws import COURTS
 import asyncio, json, re
 from pathlib import Path
 from typing import Literal
@@ -9,6 +10,7 @@ from urllib.parse import urlparse
 router=APIRouter()
 TOPICS=json.loads(Path(__file__).with_name('topics.json').read_text())
 class FocusRequest(BaseModel):
+    court: str = ""
     topic: str = Field(max_length=30)
     public_query: str = Field(default='',max_length=120)
     use_ai: bool = True
@@ -44,6 +46,7 @@ def topics():return TOPICS
 @router.post('/api/understand')
 async def understand(req:FocusRequest):
     from app import fetch,cc_search,cc_case,rank_evidence,synthesize
+    if req.court and req.court not in COURTS:raise HTTPException(400,"Unknown court")
     if req.topic not in TOPICS and req.topic!='other':raise HTTPException(400,'Choose a legal topic.')
     if req.topic=='other':
         query=req.public_query.strip()
@@ -60,12 +63,12 @@ async def understand(req:FocusRequest):
         queries=[public, (public+' '+question)[:300]]
     async def retrieve(provider,q):
         try:
-            d=await (cc_search(q) if provider=='Courts & Cases' else fetch('/judgments/search',{'q':q,'limit':20}))
+            d=await (cc_search(q) if provider=='Courts & Cases' else fetch('/judgments/search',{'q':q,'limit':40,**({'court':req.court} if req.court else {})}))
             rows=d.get('data',[])
             return provider,[x for m in rows if (x:=normalize_match(m,provider))],None
         except (HTTPException,TypeError,ValueError,AttributeError) as e:return provider,[],getattr(e,'status_code',502)
     # Two related queries across both sources. The APIs have different coverage.
-    jobs=[retrieve(p,q) for p in ('Courts & Cases','Kanoon.dev') for q in queries]
+    jobs=[retrieve(p,q) for p in (('Kanoon.dev',) if req.court else ('Courts & Cases','Kanoon.dev')) for q in queries]
     results=await asyncio.gather(*jobs)
     status={p:{'successful':0,'failed':0,'returned':0} for p in ('Courts & Cases','Kanoon.dev')}
     unique={}; seen_ids=set()

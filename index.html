@@ -50,7 +50,14 @@ $('personal').onclick=async()=>{
  statusText.textContent='';context=data;panel.append(el('h2','What I understood'),el('p',v.issue));
  let fields=v.questions.map(q=>{let l=el('label',q),t=el('textarea',null,'story');t.style.minHeight='62px';t.maxLength=450;t.placeholder='Optional · omit identifying details';l.append(t);panel.append(l);return [q,t]});
  let label=el('label','Public keywords sent to judgment providers'),input=el('input');input.value=v.query;input.maxLength=120;input.style.cssText='width:100%;padding:12px;margin:8px 0;border:1px solid #abbeb6;border-radius:8px';label.append(input);panel.append(label,el('small','Check these words for private information. Answers go to Gemini only through CaseOS.'));
- let search=button('Get my personalised guide →',()=>{data.query=input.value.trim();data.answers=fields.filter(([q,t])=>t.value.trim()).map(([q,t])=>q+' '+t.value).join('\n').slice(0,2400);analyse(search,data,token)});search.className='primary';panel.append(search);panel.scrollIntoView({behavior:'smooth'})
+ let court=el('select'),refs=el('input');
+ court.add(new Option('All available courts',''));
+ for(let [id,name] of Object.entries(v.courts||{}))court.add(new Option(name+(id==='SCIN01'?'':' High Court'),id));
+ refs.value=(v.sections||[]).join(', ');refs.placeholder='Example only • bns 318, bnss 482';
+ for(let [name,field] of [['Judgments to search',court],['Possible provisions to check • optional',refs]]){
+ let l=el('label',name);field.style.cssText=input.style.cssText;l.append(field);panel.append(l)}
+ panel.append(el('small','These are suggestions, not charges. Edit or clear before sending to Kanoon.dev. Up to six comma-separated references using BNS, BNSS, BSA, IPC, CrPC, IEA or Constitution and a number. Include the incident date and state in your answers.'));
+ let search=button('Get my personalised guide →',()=>{data.courtName=court.selectedOptions[0].text;data.court=court.value;data.sections=refs.value.toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);data.query=input.value.trim();data.answers=fields.filter(([q,t])=>t.value.trim()).map(([q,t])=>q+' '+t.value).join('\n').slice(0,2400);analyse(search,data,token)});search.className='primary';panel.append(search);panel.scrollIntoView({behavior:'smooth'})
  }catch(e){statusText.textContent=e.message+' You can still use topic search.'}finally{$('personal').disabled=false}
 };
 async function analyse(btn,data,token){
@@ -61,9 +68,19 @@ async function analyse(btn,data,token){
  const v=await api('/api/guide',data);if(token!==consultRun)return;
  $('entry').hidden=true;$('report').hidden=false;$('blocks').replaceChildren();$('reportTitle').textContent='Your personalised guide';$('reportSub').textContent='AI research draft · Verify with an advocate. Search coverage is incomplete.';
  let a=block(1,'Where you stand');a.append(el('p',v.answer),el('p',v.uncertainty,'notice'));
+ a.append(el('h3','What could be alleged against you?'),el('small','Possible provisions and protections • partial review only. Confirm dates, amendments and local law with an advocate.'));
+ for(let x of v.sections){
+ let h=el('article',null,'case'),d=el('details');d.append(el('summary','Check the statutory wording'),el('blockquote',x.quote),link('Full provision on Kanoon.dev',x.url));
+ h.append(el('strong',x.ref.toUpperCase()+' · '+(x.heading||'')+' · '+(x.status||'status unknown')),el('p',x.test),el('strong','Lawful response'),el('p',x.response),d);a.append(h)}
+ if(!v.sections.length)a.append(el('p','No provision was confirmed against source text. This does not rule out liability.'));
+ if(v.unavailable.length)a.append(el('p','Could not retrieve or verify '+v.unavailable.join(', ').toUpperCase()));
+ if(v.gap)a.append(el('p',v.gap));
+ a.append(link('Check central and state laws on India Code','https://www.indiacode.nic.in/'));
  function list(parent,title,items,cls){let x=el('div',null,cls),ul=el('ul');x.append(el('h3',title),ul);for(let t of items)ul.append(el('li',t));parent.append(x)}
  let b=block(2,'Your next steps'),split=el('div',null,'split');b.append(split);list(split,'What to do',v.do,'win');list(split,'What to avoid',v.avoid,'loss');
  let c=block(3,'How past judgments compare');c.append(el('small',v.listings+' listings · '+v.sources.length+' passages reviewed. Quotes matched to text. Interpretations need verification.'));
+ c.append(el('p',data.courtName+' · Limited results. Kanoon.dev indexes Supreme Court decisions from 1950 and High Court orders mainly from 2025. Older cases may be missing.','muted'),link('Search official eCourts records','https://judgments.ecourts.gov.in/'));
+ if(v.providers['Kanoon.dev']?.failed)c.append(el('p','Some court searches failed. Retry or check official records.'));
  if(!v.examples.length)c.append(el('p','No comparison passed the source checks. Try refining the keywords.'));
  for(const x of v.examples){let e=x.source,h=el('article',null,'case');h.append(el('strong',e.title),el('p',x.decision),el('p',x.comparison),el('blockquote',x.quote),link('Read judgment · page '+e.page,e.pdf_url),el('p',e.attribution,'muted'));c.append(h)}
  let details=el('details');details.append(el('summary','Inspect retrieved passages'));for(let e of v.sources)details.append(link(e.title+' · page '+e.page,e.pdf_url),el('blockquote',e.text),el('small',e.attribution));c.append(details);

@@ -1,3 +1,4 @@
+from laws import COURTS
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from pathlib import Path
@@ -20,9 +21,10 @@ def home(): return FileResponse(Path(__file__).with_name('index.html'))
 def health(): return {'status':'ok','provider':'Courts & Cases / Kanoon.dev','live_connection_verified':False}
 @app.get('/api/search')
 async def search(q:str=Query(min_length=2,max_length=300),court:str=''):
-    if court not in ('','SCIN01','GJHC01'): raise HTTPException(400,'Unsupported court')
+    if court and court not in COURTS: raise HTTPException(400,'Unsupported court')
     p={'q':q,'limit':12}
     if court:p['court']=court
+    if court and court not in ("SCIN01","GJHC01"):return await fetch("/judgments/search",p)
     # Prefer the alternative provider; fail over to the original API.
     try:
         result=await cc_search(q,court)
@@ -96,7 +98,8 @@ async def provider_check():
 async def statute(act:str,section:str):
     if act not in {'bns','bnss','bsa','ipc','crpc','iea','constitution'} or not re.fullmatch(r'[0-9A-Za-z-]{1,20}',section):
         raise HTTPException(400,'Unsupported act or section')
-    return await fetch(f'/acts/{act}/sections/{section}')
+    unit="articles" if act=="constitution" else "sections"
+    return await fetch(f'/acts/{act}/{unit}/{section}')
 
 def rank_evidence(rows,query):
     # BM25-style term frequency, not an assessment of legal authority.
