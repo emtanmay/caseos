@@ -27,3 +27,6 @@ supabase_schema.sql creates an owner-only workspace table with RLS for future au
 
 ## Testing
 `python -m unittest discover -v` runs local tests using synthetic mock provider responses; fixtures are not displayed to users. JavaScript syntax checked. Live provider access failed in build environment (DNS). Gemini, Vercel deployment, database and browser interactions have not been live-tested. See provider docs https://api.kanoon.dev/ and Vercel docs https://vercel.com/docs/frameworks/backend/fastapi. Underlying judgment data CC BY 4.0; keep source attribution and check provider terms, privacy law and professional-practice restrictions before commercial use.
+
+## v0.3 — provider failover
+Courts & Cases is tried first, then Kanoon.dev. No new API key is required. The alternative provider offers case metadata and attributed outcome excerpts, not full judgment text. Open the case page to inspect the actual reasoning. Live response schemas and connectivity have not been verified; adapter tests use synthetic fixtures. Both services may be unavailable. Check `/api/provider-check` for independent diagnostics. Keep existing Vercel environment variables. Upload all files including `providers.py`, commit, and redeploy. Verify provider terms before commercial use.
