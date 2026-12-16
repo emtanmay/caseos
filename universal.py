@@ -50,7 +50,7 @@ import asyncio
 from laws import COURTS,refs,provision,checked
 import json
 from focused import understand, FocusRequest, retrieve_cases, TOPICS
-from matching import plan, PAIRS, bounded, by_facts
+from matching import plan, PAIRS, bounded, by_facts, repair_example
 
 class Intake(BaseModel):
     story:str=Field(min_length=8,max_length=6000)
@@ -107,6 +107,11 @@ async def guide(req:Advice):
         obj={}
         topic=next((v for k,v in TOPICS.items() if queries and PAIRS.get(k,'').startswith(queries[0]+'|')), {})
         result=dict(answer='AI analysis unavailable. This is a preparation checklist only.',uncertainty=topic.get('route','Have an advocate check the facts and any deadlines.'),do=['Write a dated timeline and keep the original records.', 'Check any notice for urgent dates with an advocate.'],avoid=['Do not alter records or ignore a notice.'],proof=topic.get('questions') or ['Original documents','Dated correspondence'],next='Add details or retry when the service is available.')
+    selected=repair_example(req.story+' '+req.answers)
+    if not result['proof']:
+        result['proof']=(['Signed job card showing the reported condition and authorised work','Itemised workshop invoices and service history','Independent inspection addressing how the damage occurred'] if selected else ['Dated timeline of events','Original messages and written notices','Documents showing what was agreed and what happened'])
+    if not result['do']:result['do']=['Save original records and confirm urgent dates with an advocate.']
+    if not result['avoid']:result['avoid']=['Avoid altering documents or ignoring a deadline.']
     examples=[]
     seen=set()
     for item in obj.get('examples') if isinstance(obj.get('examples'),list) else []:
@@ -118,4 +123,4 @@ async def guide(req:Advice):
             if key in seen:continue
             seen.add(key)
             examples.append(dict(source=e,quote=q,decision=clean(item['decision']),comparison=clean(item['comparison'])))
-    return dict(**result,fallback=fallback,searched=bool(queries or req.query),sections=checked(obj.get('sections'),laws),gap=clean(obj.get('gap')),unavailable=[k for k in keys if k not in laws],providers=research.get('providers',{}),examples=examples[:4],sources=list(sources.values()),listings=len(research['matches']))
+    return dict(**result,selected=selected,fallback=fallback,searched=bool(queries or req.query),sections=checked(obj.get('sections'),laws),gap=clean(obj.get('gap')),unavailable=[k for k in keys if k not in laws],providers=research.get('providers',{}),examples=examples[:4],sources=list(sources.values()),listings=len(research['matches']))

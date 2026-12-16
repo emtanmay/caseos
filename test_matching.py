@@ -42,3 +42,8 @@ class MatchingTests(TestCase):
     from matching import by_facts
     rows=[dict(text='insurance policy premiums'),dict(text='automobile workshop servicing')]
     self.assertIs(by_facts(rows,'car repair')[0],rows[1])
+ def test_curated_scope(self):
+    from matching import repair_example
+    self.assertIsNone(repair_example('My laptop repair failed'))
+    self.assertIsNone(repair_example('The car dealer will not refund my booking'))
+    self.assertTrue(repair_example('My car engine failed after servicing'))

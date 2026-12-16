@@ -100,3 +100,13 @@ def by_facts(rows,story):
         terms=vector(row['text'])
         return len(target&terms)/max(1,(len(terms)*len(target))**.5)
     return sorted(rows,key=score,reverse=True) if target else rows
+
+def repair_example(text):
+    s=text.lower()
+    if not (re.search(r'\b(engine|crank|motor oil)\b',s) and re.search(r'servic|repair|garage|workshop',s) and re.search(r'\b(car|vehicle|bike|scooter|motorcycle|dealership)\b',s)):
+        return None
+    return dict(title='Harcharan Singh v. Shsri Dadu Autos (P) Ltd',
+        label='District Consumer Commission · 20 September 2021 · selected example',
+        reason='The commission dismissed the complaint. It relied on the signed job sheet and the mechanic’s account of the crank repair. The customer supplied no expert testimony to challenge that explanation.',
+        limit='Both accounts concern engine servicing. That dispute turned on an oil change and a particular repair record. Compare your job card with an independent assessment of what caused the damage. This decision does not establish a universal expert-report requirement.',
+        url='https://www.casemine.com/judgement/in/61539bf79fca1926d51ac0ed?target=amp_references')
