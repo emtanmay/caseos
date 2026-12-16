@@ -1,3 +1,6 @@
+## v0.8 Personalised intake
+Personalised mode sends the narrative and replies to Gemini through CaseOS with consent. Only reviewed keywords go to judgment providers. Local-only narrative statements below apply to topic search. Quote matching does not establish legal validity.
+
 # CaseOS v0.7 — Citizen-first legal guide
 
 Start with your situation, not a legal classification. The professional workspace with follow-ups remains available at `/workspace`.
