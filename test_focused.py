@@ -27,3 +27,22 @@ class FocusedTests(unittest.TestCase):
  def test_no_evidence_no_ai(self):
   with patch('app.cc_search',new=AsyncMock(return_value={'data':[]})),patch('app.fetch',new=AsyncMock(return_value={'data':[]})),patch('app.synthesize',new=AsyncMock()) as ai:
    d=self.client.post('/api/understand',json={'topic':'salary'}).json();self.assertEqual(d['findings'],[]);ai.assert_not_called()
+
+
+ def test_focused_followup_and_private_narrative(self):
+  with patch('app.cc_search',new=AsyncMock(return_value={'data':[]})) as cc,patch('app.fetch',new=AsyncMock(return_value={'data':[]})) as kn:
+   d=self.client.post('/api/understand',json={'topic':'salary','focus':'evidence','private_story':'private name XYZ','use_ai':False}).json()
+   self.assertEqual(d['focus'],'evidence')
+   self.assertEqual(d['topic_key'],'salary')
+   self.assertIn('burden of proof',d['queries'][1])
+   self.assertNotIn('private name XYZ',str(cc.await_args_list)+str(kn.await_args_list))
+ def test_custom_requires_question(self):
+  self.assertEqual(self.client.post('/api/understand',json={'topic':'salary','focus':'custom'}).status_code,400)
+ def test_custom_query(self):
+  with patch('app.cc_search',new=AsyncMock(return_value={'data':[]})),patch('app.fetch',new=AsyncMock(return_value={'data':[]})):
+   d=self.client.post('/api/understand',json={'topic':'other','public_query':'contract dispute','focus':'custom','public_question':'written notice','use_ai':False}).json()
+   self.assertEqual(d['queries'],['contract dispute','contract dispute written notice'])
+ def test_missing_url_stays_missing(self):
+  with patch('app.cc_search',new=AsyncMock(return_value={'data':[{'id':'cc_fixture','title':'Fixture'}]})),patch('app.fetch',new=AsyncMock(return_value={'data':[]})),patch('app.cc_case',new=AsyncMock(return_value=({},None))):
+   d=self.client.post('/api/understand',json={'topic':'salary','use_ai':False}).json()
+   self.assertIsNone(d['matches'][0]['url'])
