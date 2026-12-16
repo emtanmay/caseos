@@ -1,5 +1,6 @@
 """Bounded multi-provider research; no raw personal narratives leave browser."""
 from laws import COURTS
+from matching import fuse,bounded
 import asyncio, json, re
 from pathlib import Path
 from typing import Literal
@@ -45,6 +46,9 @@ def topics():return TOPICS
 
 @router.post('/api/understand')
 async def understand(req:FocusRequest):
+    return await retrieve_cases(req)
+
+async def retrieve_cases(req,automatic=None):
     from app import fetch,cc_search,cc_case,rank_evidence,synthesize
     if req.court and req.court not in COURTS:raise HTTPException(400,"Unknown court")
     if req.topic not in TOPICS and req.topic!='other':raise HTTPException(400,'Choose a legal topic.')
@@ -61,6 +65,7 @@ async def understand(req:FocusRequest):
         if len(question)<3:raise HTTPException(400,'Enter a general legal question without private details.')
     if question:
         queries=[public, (public+' '+question)[:300]]
+    if automatic:queries=automatic
     async def retrieve(provider,q):
         try:
             d=await (cc_search(q) if provider=='Courts & Cases' else fetch('/judgments/search',{'q':q,'limit':40,**({'court':req.court} if req.court else {})}))
@@ -68,7 +73,7 @@ async def understand(req:FocusRequest):
             return provider,[x for m in rows if (x:=normalize_match(m,provider))],None
         except (HTTPException,TypeError,ValueError,AttributeError) as e:return provider,[],getattr(e,'status_code',502)
     # Two related queries across both sources. The APIs have different coverage.
-    jobs=[retrieve(p,q) for p in (('Kanoon.dev',) if req.court else ('Courts & Cases','Kanoon.dev')) for q in queries]
+    jobs=[bounded(retrieve(p,q),6,(p,[],504)) for p in (('Kanoon.dev',) if req.court else ('Courts & Cases','Kanoon.dev')) for q in (queries[:2] if automatic and p=='Courts & Cases' else queries)]
     results=await asyncio.gather(*jobs)
     status={p:{'successful':0,'failed':0,'returned':0} for p in ('Courts & Cases','Kanoon.dev')}
     unique={}; seen_ids=set()
@@ -80,6 +85,9 @@ async def understand(req:FocusRequest):
             if key in seen_ids:continue
             seen_ids.add(key);unique.setdefault(identity(m),m)
     matches=list(unique.values())
+    if automatic:
+        scores=fuse([rows for _,rows,_ in results])
+        matches.sort(key=lambda m:-scores[m['id']])
     # Interleave providers so evidence is not dominated by one source.
     groups=[[m for m in matches if m['provider']==p] for p in status]
     mixed=[g[i] for i in range(max(map(len,groups),default=0)) for g in groups if i<len(g)][:50]
@@ -94,15 +102,15 @@ async def understand(req:FocusRequest):
                 for i in range(0,len(text),900):
                     part=text[max(0,i-100):i+900]
                     if len(part)>40:rows.append({'case_id':m['id'],'title':m['title'],'text':part,'page':page.get('number'),'pdf_url':m['url'],'attribution':m['attribution'],'evidence_type':'Judgment text (machine extracted)'})
-            return rank_evidence(rows,public)[:2]
+            return rank_evidence(rows,' '.join(queries))[:2]
         except (HTTPException,TypeError,ValueError,AttributeError):return []
     # Keep detail retrieval bounded per provider, even when only one source responds.
     selected=[];counts={}
     for m in mixed:
         p=m['provider']
-        if counts.get(p,0)>=4:continue
+        if counts.get(p,0)>=(6 if automatic and p=='Kanoon.dev' else 4):continue
         counts[p]=counts.get(p,0)+1;selected.append(m)
-    evidence_sets=await asyncio.gather(*(read(m) for m in selected))
+    evidence_sets=await asyncio.gather(*(bounded(read(m),8,[]) for m in selected))
     evidence=rank_evidence([e for rows in evidence_sets for e in rows], ' '.join(queries))[:12]
     for i,e in enumerate(evidence,1):e['id']=f'E{i}'
     findings=[];notice='AI not requested. Review source evidence below.'
