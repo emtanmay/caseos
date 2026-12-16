@@ -1,32 +1,33 @@
-# CaseOS v0.2 — evidence-first legal research
+# CaseOS v0.5 — Understand your case
 
-Public-data research prototype, not legal advice. No fictional judgments in application data. Do not use with confidential user information or launch commercially yet.
+A focused, single-action Indian legal research prototype. Describe an issue, optionally change the detected topic, and select **Understand my case**. Topic detection is a browser-local keyword heuristic, not AI legal reasoning. The original description is not sent to the backend; only preset public legal queries (or user-entered general terms for Other) are transmitted. Do not enter confidential data. Reports are topic-level research, not personalized legal opinions.
 
-## Deploy to Vercel
-1. Extract this ZIP. Upload **the contents of the extracted folder** to your GitHub repository root, including app.py, index.html, requirements.txt, and vercel.json. Commit on the default branch. Do not upload only the ZIP or any secrets.
-2. Import your repository at https://vercel.com/new. Framework FastAPI, root directory ./, defaults for build/install/output. Redeploy if updating an existing project.
-3. Open the assigned URL. Visit /api/health (local service only), /api/provider-check (live provider probe), and /api/config. Use the Check provider connection button in the app.
-4. Search public keywords, e.g. anticipatory bail, then Build evidence brief. Kanoon.dev indexes Supreme Court and limited Gujarat High Court judgments; no API key needed.
-5. Optional AI: create a Gemini key at https://aistudio.google.com/apikey. In Vercel Settings > Environment Variables add GEMINI_API_KEY and GEMINI_MODEL (a currently available generateContent model ID; code defaults to gemini-2.5-flash). Redeploy. Enable the optional AI checkbox. Free quota and model availability vary. For public deployment restrict access and configure rate limits before enabling paid or quota-bearing AI.
+## Deploy to your existing Vercel project
 
-## Local setup
-Python 3.10+.
+1. Extract the ZIP. Upload the files inside the ZIP to the root of the existing GitHub repository (not a nested folder). Replace app.py, index.html and providers.py; add focused.py and topics.json. Keep the remaining configuration and tests.
+2. Commit to the production branch. Check the newest deployment has that commit. Open the production domain, not an older deployment URL.
+3. Verify `/openapi.json` reports version `0.5`. `/api/config` shows the configured model, not whether its key is valid.
+4. No new credentials are required. Existing GEMINI_API_KEY and GEMINI_MODEL variables are optional. AI summaries are drafts, disabled automatically when no evidence exists. The site remains usable when AI fails. Use a supported model in your account. Do not publish API keys.
+
+## Local run
+
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app:app --host 127.0.0.1 --port 8000
+python -m uvicorn app:app --reload
 ```
-Open http://localhost:8000 (not index.html directly). To enable AI locally, export GEMINI_API_KEY and GEMINI_MODEL in the shell before starting; .env.example is illustrative, not auto-loaded. Docker alternative: docker build -t caseos . ; docker run --rm -p 127.0.0.1:8000:8000 caseos.
 
-## Features and architecture
-Search provider -> retrieve up to four documents concurrently -> rank page chunks using BM25-style lexical retrieval -> optional Gemini synthesis -> validate evidence IDs -> show original page extracts and PDF links. This is basic retrieval-augmented generation, not semantic/vector retrieval. Citation ID validation does NOT establish that the cited passage entails the claim. Read original documents, verify subsequent treatment, jurisdiction and applicable law with an advocate. Extracted text may be erroneous; passages can include party submissions. Statute endpoint /api/statute/{act}/{section} supports only the provider's indexed acts. No automatic legal validity checks. No win scores. Private notes remain in browser memory; export locally. Search terms and optionally public excerpts leave the browser; provider logs queries. Never enter confidential facts in search terms. No automatic user-fact processing. No persistent cloud storage or authentication wired up.
+Open http://127.0.0.1:8000. Run `python -m unittest discover -v` for local tests.
 
-## Optional database preparation
-supabase_schema.sql creates an owner-only workspace table with RLS for future authenticated integration. It is not required for deployment and has not been run against Supabase. Do not add a service-role key to browser code. Authentication, persistence, semantic embeddings, all-court ingestion, lawyer evaluation and commercial controls remain future work.
+## Data and limitations
 
-## Testing
-`python -m unittest discover -v` runs local tests using synthetic mock provider responses; fixtures are not displayed to users. JavaScript syntax checked. Live provider access failed in build environment (DNS). Gemini, Vercel deployment, database and browser interactions have not been live-tested. See provider docs https://api.kanoon.dev/ and Vercel docs https://vercel.com/docs/frameworks/backend/fastapi. Underlying judgment data CC BY 4.0; keep source attribution and check provider terms, privacy law and professional-practice restrictions before commercial use.
+- Two related queries for each preset legal topic, searched across Courts & Cases and Kanoon.dev. Courts & Cases caps search at ten results per call; Kanoon requests twenty. Up to fifty distinct case listings are displayed, depending on provider response and overlap. Up to four cases per provider are inspected for available evidence; listings without retrieved excerpts are labelled accordingly.
+- No new corpus was downloaded or indexed. Coverage is still limited by the two providers and their rate limits. A separate archive index using the CC BY 4.0 AWS Supreme Court and High Court datasets is a future expansion. Provider docs: https://courtsandcases.com/developers.html and https://api.kanoon.dev/.
+- Search and provider errors are handled without generating fictitious cases. Outcome excerpts are not full judicial reasoning. Full-text passages are machine extracted and ranked lexically. Cross-provider deduplication uses title, court and date where all are supplied; it is imperfect.
+- AI citation IDs are checked but the cited text may not substantiate a claim. The system does not verify whether law is current, precedents binding, or a case factually comparable. Do not rely on the product for deadlines or legal advice. Advocate review and production privacy/security, access controls, rate limiting and service terms review remain necessary.
+- Existing v0.4 endpoints are retained for compatibility. The redesigned frontend uses POST /api/understand. Local tests use synthetic mocked fixtures, not real-case claims. Live external requests could not be tested due to DNS restrictions in the development environment.
+- Vercel Hobby is for personal noncommercial use; check applicable plan and provider terms before launching commercially.
 
-## v0.3 — provider failover
-Courts & Cases is tried first, then Kanoon.dev. No new API key is required. The alternative provider offers case metadata and attributed outcome excerpts, not full judgment text. Open the case page to inspect the actual reasoning. Live response schemas and connectivity have not been verified; adapter tests use synthetic fixtures. Both services may be unavailable. Check `/api/provider-check` for independent diagnostics. Keep existing Vercel environment variables. Upload all files including `providers.py`, commit, and redeploy. Verify provider terms before commercial use.
+## v0.6 workspace
+Adds sidebar navigation, tab-local matters and saved research, editable request-letter template and local line-based document comparison. No persistent storage, AI drafting, conversational follow-ups or new judgment corpus. Existing provider and Gemini configuration unchanged. Browser interaction and live APIs not verified.

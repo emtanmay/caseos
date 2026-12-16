@@ -4,7 +4,7 @@ from pathlib import Path
 import httpx, re
 from collections import Counter
 from providers import cc_search, cc_case, cc_fetch
-app=FastAPI(title='CaseOS',version='0.4')
+app=FastAPI(title='CaseOS',version='0.6')
 BASE='https://api.kanoon.dev/v1'
 async def fetch(path,params=None):
     try:
@@ -186,3 +186,6 @@ async def research(req:ResearchRequest):
     findings=[]; notice='Extractive research mode; no AI conclusions generated.'
     if req.use_ai and evidence: findings,notice=await synthesize(req.query,evidence)
     return {'matches':matches,'evidence':evidence,'findings':findings,'notice':notice,'warnings':[err for _,err in reads if err],'limitations':['Limited court coverage','No subsequent-treatment or statutory applicability verification','Not a prediction or legal opinion']}
+
+from focused import router as focused_router
+app.include_router(focused_router)
