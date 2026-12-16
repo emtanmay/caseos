@@ -1,6 +1,7 @@
 """Bounded multi-provider research; no raw personal narratives leave browser."""
 import asyncio, json, re
 from pathlib import Path
+from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from urllib.parse import urlparse
@@ -11,6 +12,8 @@ class FocusRequest(BaseModel):
     topic: str = Field(max_length=30)
     public_query: str = Field(default='',max_length=120)
     use_ai: bool = True
+    focus: Literal["overview", "evidence", "outcomes", "counterarguments", "remedies", "custom"] = "overview"
+    public_question: str = Field(default="", max_length=180)
 
 def safe_link(value):
     if not isinstance(value,str):return None
@@ -33,7 +36,7 @@ def normalize_match(m,provider):
     src=m.get('source') if isinstance(m.get('source'),dict) else {}
     court=m.get('court'); court=court.get('name') if isinstance(court,dict) else court
     title=str(m.get('title') or 'Untitled judgment')[:500]
-    return {'id':ident,'title':title,'court':str(court or 'Court not supplied'),'decision_date':m.get('decision_date'),'disposal':m.get('disposal') if isinstance(m.get('disposal'),str) else None,'provider':provider,'url':safe_link(src.get('pdf_url')) or safe_link(m.get('html_url')) or ('https://api.kanoon.dev/judgments/'+ident if provider=='Kanoon.dev' else None),'attribution':str(src.get('attribution') or provider),'raw':m}
+    return {'id':ident,'title':title,'court':str(court or 'Court not supplied'),'decision_date':m.get('decision_date'),'disposal':m.get('disposal') if isinstance(m.get('disposal'),str) else None,'provider':provider,'url':safe_link(src.get('pdf_url')) or safe_link(m.get('html_url')),'attribution':str(src.get('attribution') or provider),'raw':m}
 
 @router.get('/api/topics')
 def topics():return TOPICS
@@ -47,7 +50,14 @@ async def understand(req:FocusRequest):
         if len(query)<3:raise HTTPException(400,'Enter general legal search terms without personal details.')
         topic={'label':'Other legal issue','queries':[query],'questions':['Relevant written agreements or notices','Payment or other supporting records','Timeline and dates of key events'],'route':'An advocate can help establish applicable law and jurisdiction.'}
     else:topic=TOPICS[req.topic]
-    queries=topic['queries']; public=queries[0]
+    queries=list(topic['queries']); public=queries[0]
+    followups={"evidence":"documentary evidence and burden of proof", "outcomes":"court reasoning and final disposition", "counterarguments":"claim dismissed objections and procedural grounds", "remedies":"relief granted remedies and jurisdiction"}
+    question=followups.get(req.focus, '')
+    if req.focus=='custom':
+        question=req.public_question.strip()
+        if len(question)<3:raise HTTPException(400,'Enter a general legal question without private details.')
+    if question:
+        queries=[public, (public+' '+question)[:300]]
     async def retrieve(provider,q):
         try:
             d=await (cc_search(q) if provider=='Courts & Cases' else fetch('/judgments/search',{'q':q,'limit':20}))
@@ -96,4 +106,5 @@ async def understand(req:FocusRequest):
     if req.use_ai and evidence:findings,notice=await synthesize(' '.join(queries),evidence)
     elif not evidence:notice='No supporting passages could be retrieved. Case listings are not sufficient to explain an outcome.'
     for m in mixed:m.pop('raw',None)
-    return {'topic':topic['label'],'questions':topic['questions'],'route':topic['route'],'matches':mixed,'evidence':evidence,'findings':findings,'notice':notice,'providers':status,'queries':queries,'limitations':'Topic-level research only. Full case-specific assessment, current law and precedent validity require advocate verification. No win probability.'}
+    return {'topic_key':req.topic,'focus':req.focus,'public_query':req.public_query if req.topic=='other' else '', 'topic':topic['label'],'questions':topic['questions'],'route':topic['route'],'matches':mixed,'evidence':evidence,'findings':findings,'notice':notice,'providers':status,'queries':queries,'limitations':'Topic-level research only. Full case-specific assessment, current law and precedent validity require advocate verification. No win probability.'}
+
