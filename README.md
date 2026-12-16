@@ -1,4 +1,4 @@
-# CaseOS v0.5 — Understand your case
+# CaseOS v0.7 — Legal research workspace
 
 A focused, single-action Indian legal research prototype. Describe an issue, optionally change the detected topic, and select **Understand my case**. Topic detection is a browser-local keyword heuristic, not AI legal reasoning. The original description is not sent to the backend; only preset public legal queries (or user-entered general terms for Other) are transmitted. Do not enter confidential data. Reports are topic-level research, not personalized legal opinions.
 
@@ -6,7 +6,7 @@ A focused, single-action Indian legal research prototype. Describe an issue, opt
 
 1. Extract the ZIP. Upload the files inside the ZIP to the root of the existing GitHub repository (not a nested folder). Replace app.py, index.html and providers.py; add focused.py and topics.json. Keep the remaining configuration and tests.
 2. Commit to the production branch. Check the newest deployment has that commit. Open the production domain, not an older deployment URL.
-3. Verify `/openapi.json` reports version `0.5`. `/api/config` shows the configured model, not whether its key is valid.
+3. Verify `/openapi.json` reports version `0.7`. `/api/config` shows the configured model, not whether its key is valid.
 4. No new credentials are required. Existing GEMINI_API_KEY and GEMINI_MODEL variables are optional. AI summaries are drafts, disabled automatically when no evidence exists. The site remains usable when AI fails. Use a supported model in your account. Do not publish API keys.
 
 ## Local run
@@ -31,3 +31,7 @@ Open http://127.0.0.1:8000. Run `python -m unittest discover -v` for local tests
 
 ## v0.6 workspace
 Adds sidebar navigation, tab-local matters and saved research, editable request-letter template and local line-based document comparison. No persistent storage, AI drafting, conversational follow-ups or new judgment corpus. Existing provider and Gemini configuration unchanged. Browser interaction and live APIs not verified.
+
+
+## v0.7 follow-up research
+Follow-up questions reuse the selected legal topic, query both providers again, and retain report history in the browser tab. Preset questions cover evidence, court reasoning, objections and remedies. Custom general questions require confirmation before sending to external providers. No confidential narrative is sent. Existing limitations and AI/provider configuration remain unchanged.
