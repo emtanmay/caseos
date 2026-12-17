@@ -3,10 +3,13 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
-import httpx, re
+import httpx, re, mimetypes
 from collections import Counter
 from providers import cc_search, cc_case, cc_fetch
 app=FastAPI(title='CaseOS',version='0.8')
+# Minimal serverless Python images can lack the OS media type registry.
+mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("font/woff2", ".woff2")
 app.mount('/assets', StaticFiles(directory=Path(__file__).with_name('assets')), name='assets')
 BASE='https://api.kanoon.dev/v1'
 async def fetch(path,params=None):
