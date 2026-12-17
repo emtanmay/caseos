@@ -198,3 +198,6 @@ app.include_router(universal_router)
 
 @app.get('/workspace')
 def workspace(): return FileResponse(Path(__file__).with_name('workspace.html'))
+
+from rag import router as library_router
+app.include_router(library_router)
