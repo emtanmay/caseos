@@ -1,7 +1,7 @@
 :root{--wrap:1056px;--edge:clamp(20px,5vw,64px)}
 body{background:linear-gradient(180deg,#f6f9ff 0,#eaf1ff 355px,#f3f6fc 740px) no-repeat,var(--paper);min-height:100vh}
 .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0)}
-header{background:white;border-bottom:1px solid var(--line)}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
 main,.nav{width:min(var(--wrap),100% - 2 * var(--edge));margin:auto}
 .nav,.header-right,.mode,.language,.journey,.journey span,.storyHeading,.commitRow,.tools,.actions,.block-head,.report-head,.question{display:flex;align-items:center}
 .nav,.storyHeading,.commitRow,.report-head,.question{justify-content:space-between}
@@ -367,4 +367,56 @@ body.court .simple-only{display:none}
  main{width:100%}
  body{background:white}
  .block,.prep{box-shadow:none;break-inside:avoid}
+}
+
+@media screen {
+ body{background:var(--paper)}
+ .mode{background:#16191f}
+ .mode button{color:#bbc5d7}
+ .mode button[aria-pressed=true]{background:#343d50;color:#fff}
+ .mode button[aria-pressed=false]:hover{background:#262c37}
+ .language:focus-within{outline-color:var(--link)}
+ .hero::before{
+  mix-blend-mode:screen;
+  filter:grayscale(1) invert(1) sepia(1) saturate(2) hue-rotate(182deg) brightness(1.08);opacity:.82;
+ }
+ .hero p,.role .desc,#consent p,#consult>p,#follow>p,.library p,blockquote,.prep p{color:#c7cfde}
+ .journey,#privacy,.tools #clearStory{color:var(--muted)}
+ .journey b{background:var(--surface);border-color:#4d5563}
+ .journey i,#go:after{background:#38404d}
+ .eyebrow,h1 em,.journey .current,.journey .done,#explore,.tile .icon,
+ #go .icon,.alternatives summary .icon,#consult .summary strong,#backStory,
+ .block summary,.library article summary{color:var(--link)}
+ .panel,.block,.library article{background:var(--surface);border-color:var(--line);box-shadow:none}
+ .role[data-role=defence]{--accent:#ff7d8e;--edgeColor:#73353f;--wash:#28161b;--tint:#652330}
+ .role[data-role=claim]{--accent:#7eadff;--edgeColor:#314e84;--wash:#111f39;--tint:#194390}
+ .role[data-role=prevention]{--accent:#49dfb3;--edgeColor:#235e53;--wash:#0b251f;--tint:#0c5546}
+ .mark{background:transparent;color:#060b13;border-color:color-mix(in srgb,var(--accent) 70%,black)}
+ .composer,.story,#amount{background:var(--field);border-color:#465064}
+ .composer:focus-within,.story:focus,#amount:focus{border-color:#84aaff;box-shadow:0 0 0 3px #396ef335}
+ .story::placeholder,#amount::placeholder{color:#9da9c0}
+ .tools button,.tile,.chip,.secondary,.listen,.check{background:var(--raised);color:#e3eaff;border-color:#394253}
+ .tools button:hover,.secondary:hover,.listen:hover,.tile:hover,.chip:hover{background:#263348;border-color:#61769b}
+ .tile[aria-pressed=true],.chip[aria-pressed=true]{border-color:var(--link);color:#f2f6ff;background:#183564;box-shadow:inset 0 0 0 1px var(--link)}
+ .primary{background:linear-gradient(115deg,#3267f2,#1c4ed9)}
+ .primary:enabled:hover{background:#2155d6}
+ .alternatives{background:#0b0d11;border-color:var(--line)}
+ #go,.alternatives summary{color:#dce5f7}
+ #go .icon:last-child,.alternatives summary .icon:last-child{color:#aab9d5}
+ #go:hover,.alternatives summary:hover,#explore:hover,#privacy summary:hover{color:#fff}
+ #consent,#consult .summary,.badge{background:#12203b;border-color:#365b9d;color:#d4e3ff}
+ #consult .summary{border-left-color:#719eff}
+ .metric,.block .library{background:#171d28;border-color:#364157}
+ .win,.risk-consumer .metric,.route,.milestone,.check:has(:checked){color:#aff2d8;background:#0d2921;border-color:#245c51}
+ .loss,.risk-criminal .metric,.risk-hybrid .metric:first-child{color:#ffc4cf;background:#2b171d;border-color:#753949}
+ .risk-family .metric{background:#221b36;border-color:#514171}
+ .notice,.risk-money .metric,#status:not(:empty),#inputStatus:not(:empty){background:#2a2112;color:#ffdf99;border-color:#67502b}
+ .metric small{color:inherit}
+ .prep{--grade:#8db1ff;--wash:#121e35;background:linear-gradient(110deg,var(--wash),var(--surface));border-color:color-mix(in srgb,var(--grade) 45%,black)}
+ .prep[data-grade="1"]{--grade:#ffd487;--wash:#281f0f}
+ .prep[data-grade="2"]{--grade:#c9aaff;--wash:#231938}
+ .prep[data-grade="3"]{--grade:#78e8c4;--wash:#0b2721}
+ .dial{background:conic-gradient(var(--grade) var(--fill),#343d50 0)}
+ .dial strong{background:var(--surface)}
+ .prep button{color:#080c17}
 }

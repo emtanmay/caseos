@@ -26,3 +26,18 @@ button:disabled{opacity:.68;cursor:wait}
  button,summary,a,textarea,.composer{transition:background-color .18s,color .18s,box-shadow .18s,border-color .18s,transform .18s}
  button:enabled:active{transform:translateY(1px)}
 }
+
+/* Shared screen palette. Paper and PDF exports retain the light colours. */
+@media screen {
+ :root{
+  color-scheme:dark;
+  --paper:#000;--ink:#f6f8ff;--muted:#aeb8cc;--line:#2e3440;
+  --surface:#101216;--raised:#1b1f27;--field:#080a0e;
+  --link:#8fb2ff;--blue:#285fe4;--red:#ff8596;--green:#43d6ae;
+ }
+ header{background:var(--paper);border-color:var(--line)}
+ a{color:var(--link)}
+ a:hover{color:#c9dbff}
+ :focus-visible{outline-color:var(--link)}
+ select option{background:var(--raised);color:var(--ink)}
+}

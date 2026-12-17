@@ -28,3 +28,20 @@ textarea::placeholder{color:#606f87}
  .sidebar{border-top:1px solid #ecf0f9;padding:10px 15px;border-bottom:1px solid var(--line)}
  main{width:100%}
 }
+
+@media screen {
+ .sidebar,.card{background:var(--surface);border-color:var(--line);box-shadow:none}
+ .side-label,.privacy,.small,.hero p,.section p,.workspace article{color:#bdc7dc}
+ .sidebtn,header .nav .small{color:#e8efff}
+ .sidebtn.active,.sidebtn:hover,.chip,.ref,.follow{background:#182743;color:#bdd4ff;border-color:#324c78}
+ .sidebtn.new,.mainbtn{background:var(--blue);color:white}
+ .quiet,.history button,blockquote{background:var(--raised);color:#dce6ff;border-color:#43516a}
+ .quiet:hover,.chip:hover,.history button.current{background:#254581;color:white}
+ .workspace textarea,.workspace input,textarea,.options select,.options input,.follow input{background:var(--field);border-color:#49546a;color:var(--ink);outline-color:var(--link)}
+ textarea::placeholder,input::placeholder{color:#adb7ca}
+ summary,.ref:hover{color:var(--link)}
+ .alert{background:#2a2112;color:#ffdf99;border-color:#67502b}
+ .workspace .removed{background:#2b171d;color:#ffc4cf}
+ .workspace .added{background:#0d2921;color:#aff2d8}
+ .workspace article{border-color:var(--line)}
+}
