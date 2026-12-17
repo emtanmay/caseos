@@ -1,0 +1,41 @@
+name: Locate CaseOS source passages
+on:
+  push:
+    branches: [main]
+    paths: ['batch/blocks.py', '.github/workflows/pages-index.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part:
+          - 'supreme_court:test:0:1 supreme_court:validation:0:1 supreme_court:train:0:1'
+          - 'high_courts:test:0:1'
+          - 'high_courts:validation:0:1'
+          - 'high_courts:train:0:6'
+          - 'high_courts:train:1:6'
+          - 'high_courts:train:2:6'
+          - 'high_courts:train:3:6'
+          - 'high_courts:train:4:6'
+          - 'high_courts:train:5:6'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --only-binary=":all:" pyarrow==19.0.1 zstandard==0.23.0
+      - run: python batch/blocks.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blocks-${{ strategy.job-index }}
+          path: '*.blocks'
+          if-no-files-found: error
+          retention-days: 7
