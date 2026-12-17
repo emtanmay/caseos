@@ -123,13 +123,28 @@ def index():
     return Index(json.loads(gzip.decompress(FILE.read_bytes())))
 
 class Query(BaseModel):
+    include_archive:bool=False
     text:str=Field(min_length=3,max_length=9000)
 
 @router.get('/api/library')
 def stats():
+    import archive
     lib=index()
-    return dict(judgments=len(lib.docs),chunks=len(lib.rows),version=hashlib.sha256(FILE.read_bytes()).hexdigest()[:12],courts=sorted({d['court'] for d in lib.docs}))
+    return dict(directory=archive.stats(),judgments=len(lib.docs),chunks=len(lib.rows),version=hashlib.sha256(FILE.read_bytes()).hexdigest()[:12],courts=sorted({d['court'] for d in lib.docs}))
 
 @router.post('/api/library/search')
-def search(req:Query):
-    return dict(**stats(),passages=index().search(req.text))
+async def search(req:Query):
+    import archive
+    from matching import bounded
+    result=dict(**stats(),passages=index().search(req.text))
+    if req.include_archive:
+        result['archive']=await bounded(archive.retrieve(req.text),16,archive.EMPTY)
+    return result
+
+@router.get('/api/library/sample')
+async def sample():
+    """Fixed smoke test. Expose coverage and IDs only."""
+    result=await search(Query(text='My car was damaged after servicing at the dealership. The workshop refused warranty repairs.',include_archive=True))
+    report=result['archive']
+    return dict(state=report['state'],rows=report['rows'],checked=report['checked'],requested=report['requested'],
+                local=len(result['passages']),records=[p['case_id'] for p in report['passages']])

@@ -8,6 +8,7 @@ import asyncio
 
 class MatchingTests(TestCase):
  def setUp(self):
+    self.enterContext(patch('archive.retrieve',new=AsyncMock(return_value={'passages':[],'state':'unavailable'})))
     self.c=TestClient(app)
     self.data=dict(story='SecretXYZ dealership damaged my car engine after servicing',language='en-IN',role='claim',consent=True)
  def test_private(self):

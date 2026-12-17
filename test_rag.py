@@ -6,7 +6,9 @@ from rag import index,stats
 from ingest import prepare
 
 class LibraryTests(unittest.TestCase):
- def setUp(self):self.client=TestClient(app)
+ def setUp(self):
+    self.enterContext(patch('archive.retrieve',new=AsyncMock(return_value={'passages':[],'state':'unavailable'})))
+    self.client=TestClient(app)
  def test_examples(self):
     for q,key in [('My car clutch was faulty under warranty','GABGOTRA'),('cheque bounced twice after notice','LEATHERS'),('denied insurance claim','ASHOK'),('builder delayed possession of apartment','PIONEER'),('online speech offensive post','SHREYA'),('interest on delayed income tax refund','SANDVIK'),('hospital negligence patient treatment','MEDICAL')]:
         with self.subTest(q=q):
