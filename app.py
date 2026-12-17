@@ -1,11 +1,13 @@
 from laws import COURTS
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 import httpx, re
 from collections import Counter
 from providers import cc_search, cc_case, cc_fetch
 app=FastAPI(title='CaseOS',version='0.8')
+app.mount('/assets', StaticFiles(directory=Path(__file__).with_name('assets')), name='assets')
 BASE='https://api.kanoon.dev/v1'
 async def fetch(path,params=None):
     try:

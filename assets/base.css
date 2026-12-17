@@ -1,0 +1,28 @@
+@font-face{font-family:DM Sans;src:url(sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Source Serif;src:url(serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Source Serif;src:url(italic.woff2) format("woff2");font-style:italic;font-weight:200 900;font-display:swap}
+:root{
+ --ink:#0c1936;--muted:#4e5e77;--line:#d4ddea;--paper:#f3f6fc;
+ --blue:#194fda;--green:#087053;--sub:var(--muted);--red:#b52b43;
+ --display:"Source Serif",Georgia,serif;--ui:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{font:16px/1.55 var(--ui);color:var(--ink);margin:0;background:var(--paper)}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--blue)}
+button,select,a,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:transparent;padding:0;font-weight:700}
+a{color:#164ac4;text-underline-offset:.22em}
+a:hover{color:#0a328b}
+strong,b{font-weight:750}
+button:disabled{opacity:.68;cursor:wait}
+:focus-visible{outline:3px solid #1249c7;outline-offset:4px}
+[hidden]{display:none!important}
+.icon{width:20px;height:20px;display:inline-block;vertical-align:middle;flex-shrink:0}
+.logo,.brand{font:850 28px/1 var(--ui);letter-spacing:-1.45px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo:hover,.brand:hover{color:var(--ink)}
+.emblem{display:grid;place-items:center;background:var(--blue);color:#fff;width:39px;height:39px;border-radius:11px}
+.emblem .icon{width:26px;height:26px;stroke-width:1.65}
+@media(prefers-reduced-motion:no-preference){
+ button,summary,a,textarea,.composer{transition:background-color .18s,color .18s,box-shadow .18s,border-color .18s,transform .18s}
+ button:enabled:active{transform:translateY(1px)}
+}

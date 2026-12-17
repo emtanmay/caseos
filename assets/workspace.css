@@ -1,0 +1,30 @@
+:root{--green:#194fda;--amber:#834501}
+.sidebar .brand,header .brand{display:inline-flex;align-items:center;font-size:26px;gap:9px;font-weight:850;letter-spacing:-1.4px}
+.brand .emblem{color:white;width:36px;height:36px}
+.sidebar .brand{margin-bottom:6px}
+.side-label{color:#45536c;font-weight:750;letter-spacing:1.4px}
+.sidebtn{font-weight:620;color:#20314f;min-height:43px}
+.sidebtn.new,.mainbtn{background:var(--blue);font-weight:720}
+.mainbtn:hover,.sidebtn.new:hover{background:#113fb8;color:white}
+.sidebtn.active,.sidebtn:hover{color:#1543b1;background:#eaf0ff}
+.sidebtn.new{color:white}
+.hero h1,.workspace h2,.resulthead h2{font:650 clamp(32px,4.2vw,48px)/1.12 var(--display);letter-spacing:-.05em}
+.hero p{font-size:17px;color:#394967}
+.card{border-color:#d4deef;box-shadow:0 10px 30px #132c6009;border-radius:17px}
+.label{font-size:17px;font-weight:750}
+textarea,.workspace textarea,.workspace input,.options select,.options input{background:white;border-color:#afbdd3;outline-color:#194fda}
+textarea::placeholder{color:#606f87}
+.privacy,.small,.quiet{color:#455470;font-size:14px}
+@media(max-width:650px){header .brand{font-size:22px}.brand .emblem{width:30px;height:30px}.brand .icon{width:21px}.sidebtn{white-space:nowrap}}
+@media(min-width:761px){
+ header .brand{display:none}
+ header .nav{justify-content:space-between;width:100%}
+ header .nav .small{font-size:15px;font-weight:700;color:var(--ink)}
+}
+@media(max-width:760px){
+ .sidebar .brand{display:none}
+ body{display:flex;flex-direction:column}
+ header{order:-1}
+ .sidebar{border-top:1px solid #ecf0f9;padding:10px 15px;border-bottom:1px solid var(--line)}
+ main{width:100%}
+}
