@@ -135,7 +135,7 @@ async function analyse(btn,data,token){
  h.append(el('small',x.label),el('h3',x.title),el('p',x.reason),el('strong','What to compare'),el('p',x.limit),link('Read decision on CaseMine ↗',x.url));c.append(h)
  }
  if(!v.examples.length&&!v.selected)c.append(el('p','No close comparison passed the source checks. Add details about what happened, the evidence or the outcome you want.'));
- for(const x of v.examples){let e=x.source,h=el('article',null,'case');h.append(el('strong',e.title),el('h3',e.kind==='archive'?'Possible reading of this excerpt':'What the court decided'),el('p',x.decision),el('h3','How your situation compares'),el('p',x.comparison),el('blockquote',x.quote),e.kind==='archive'?link('View source dataset file ↗',e.source_url):link('Read judgment · page '+e.page,e.pdf_url),el('p',e.attribution,'muted'));c.append(h)}
+ for(const x of v.examples){let e=x.source,h=el('article',null,'case');h.append(el('strong',e.title),el('h3',e.kind==='archive'?'Possible reading of this excerpt':'What the court decided'),el('p',x.decision),el('h3','How your situation compares'),el('p',x.comparison),el('blockquote',x.quote),e.original_url?link('Open court PDF ↗',e.original_url):e.kind==='archive'?link('View source dataset file ↗',e.source_url):link('Read judgment · page '+e.page,e.pdf_url),el('p',e.attribution,'muted'));c.append(h)}
  let details=el('details');details.append(el('summary','Inspect external passages'));for(let e of v.sources.filter(x=>!x.id.startsWith('L')&&x.kind!=='archive'))details.append(link(e.title+' · page '+e.page,e.pdf_url),el('blockquote',e.text),el('small',e.attribution));c.append(details);
  let proof=block(4,'Evidence to gather');for(let x of v.proof){let l=el('label',null,'check'),i=el('input');i.type='checkbox';l.append(i,el('span',x));proof.append(l)}
  let last=block(5,'Continue your consultation','shortcut'),t=el('textarea',null,'story');t.placeholder='Add facts or ask another question · no private details';t.maxLength=600;
@@ -191,6 +191,7 @@ function showArchive(root,report){
   const a=el('article'),d=el('details'),excerpt=el('blockquote',r.text);
   d.append(el('summary','Read archive passage'),excerpt,el('small',r.attribution+' · Zero-based row · Character '+r.offset),el('br'),link('View dataset file ↗',r.source_url),' · ',link('License','https://creativecommons.org/licenses/by/4.0/'));
   a.append(el('strong',r.title),el('p','Words in common · '+r.matched.join(', '),'muted'),d);
+  if(r.original_url)a.append(el('p',r.context),link('Open court PDF ↗',r.original_url),el('small',' · '+r.case_id));
   section.append(a)
  }
 }

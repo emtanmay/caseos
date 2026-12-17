@@ -40,7 +40,7 @@ class ArchiveTests(unittest.TestCase):
         self.assertFalse(archive.CACHE)
         self.assertEqual(asyncio.run(run(206,'bytes 900-903/904',b'good')),b'good')
     def test_filter(self):
-        with patch('archive.decode',return_value=[s.encode() for s in [EXCERPT,EXCERPT.replace('car','telephone'),EXCERPT+' POCSO',EXCERPT+' 1234567890']]):
+        with patch('archive.decode',return_value=[s.encode() for s in [EXCERPT,EXCERPT.replace('car','telephone'),EXCERPT+' POCSO',EXCERPT+' 1234567890','The car had been damaged in an accident. The insurance company surveyed the workshop repairs and rejected the claim for damage.']]):
             hits=archive.rank(b'',BLOCK,'dealer',set(tokens(Q)))
             self.assertEqual([h[1]['text'] for h in hits],[EXCERPT])
     def test_partial(self):
@@ -61,6 +61,10 @@ class ArchiveTests(unittest.TestCase):
         with patch('archive.fetch',side_effect=AssertionError) as fetch:
             self.assertEqual(asyncio.run(archive.retrieve('what are my rights'))['state'],'no_topic')
             fetch.assert_not_called()
+    def test_reviewed_warranty(self):
+        sc=[b for b in archive.select('dealer',None) if b[0]=='supreme_court']
+        self.assertEqual(sc[0][6],archive.WARRANTY_PAGE)
+        self.assertTrue(sc[0][2]<=4656<sc[0][2]+sc[0][3])
     def test_outage(self):
         with patch('archive.retrieve',side_effect=TimeoutError()):
             r=self.client.post('/api/library/search',json=dict(text='My car clutch was faulty under warranty',include_archive=True)).json()

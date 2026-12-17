@@ -16,6 +16,10 @@ CACHE=OrderedDict()
 LOCK=Lock()
 LIMIT=38*1024*1024
 EMPTY=dict(state='unavailable',rows=0,checked=0,requested=0,passages=[])
+# A reviewed block gets priority for vehicle warranty disputes. The passage
+# still has to pass the same download, relevance and quotation checks.
+WARRANTY_PAGE='76f8f501f1d809467cb7a3db511e02213c9fc816d8741572f5aa3a0e095fabbf'
+WARRANTY_PDF='https://www.orissahighcourt.nic.in/uploads/vernacular_judgements/sc_judgements/Civil%20Appeal_3620_1997_e.pdf'
 CREDIT='Indian Court Decisions · overthelex · CC BY 4.0 · excerpt with normalised whitespace'
 SKIP=re.compile(r'\b(?:pocso|rape|prosecutrix|sexual assault|child abuse|juvenile|minor victim|victim girl|name withheld|in camera|identity protected)\b')
 PII=re.compile(r'\b\d(?:[ -]?\d){9,}\b|@|\b(?:aadhaar|aadhar|mobile no|phone no|pan no)\b',re.I)
@@ -68,6 +72,7 @@ def select(topic,secondary):
     i=LABELS.index(topic)
     j=LABELS.index(secondary) if secondary else None
     def score(b):
+        if topic=='dealer' and b[6]==WARRANTY_PAGE:return 1
         weight=b[-1][i]
         if j is not None:weight+=.5*min(weight,b[-1][j])
         return weight/(b[3]+256)/max(1,b[5]/4000000)**.35
@@ -117,7 +122,14 @@ def rank(data,b,topic,terms):
             start=max(0,min(hit-370,len(clean)-950))
             if any(abs(start-s)<140 for s in starts):continue
             starts.append(start)
-            passage=clean[start:start+950]
+            end=start+950
+            if start and clean[start-1]!=' ':
+                space=clean.find(' ',start,start+100)
+                if space>=0:start=space+1
+            if end<len(clean):
+                space=clean.rfind(' ',end-100,end)
+                if space>=0:end=space
+            passage=clean[start:end]
             if len(passage)<120 or PII.search(passage):continue
             words=set(tokens(passage))
             if any(a.isdisjoint(words) for a in anchors):continue
@@ -128,6 +140,10 @@ def rank(data,b,topic,terms):
                 if 'deposit' not in words and 'advance' not in words:continue
                 if 'security' in terms and 'security deposit' not in passage.lower() and 'advance' not in words:continue
             if topic=='dealer' and not words.intersection({'warranty','damage','damaged','defect','defective','fault','deficiency','engine','defects'}):continue
+            if topic=='dealer':
+                if words.intersection({'landlord','landlady','tenancy','eviction'}):continue
+                if words.intersection({'insurance','insurer','accident','collision','injuries'}) and not words.intersection({'warranty','dealership','servicing','defective'}):continue
+                if not words.intersection({'warranty','defect','defects','defective','dealer','dealership','servicing','negligence','deficiency','manufacturer'}):continue
             hits=terms&words
             shared=feats&vector(words)
             if len(hits)<2 and (not hits or len(shared)<3):continue
@@ -168,6 +184,9 @@ async def retrieve(text,hints=(),timeout=14):
     for score,p in sorted(candidates,key=lambda x:(-x[0],x[1]['case_id'],x[1]['offset'])):
         if p['case_id'] in seen or p['text'] in seen:continue
         seen.update([p['case_id'],p['text']])
+        if p['case_id']=='supreme_court/test/4656' and any(b[6]==WARRANTY_PAGE for b in blocks):
+            p.update(title='Tata Engineering and Locomotive Co. Ltd. v. Gajanan Y. Mandrekar · Supreme Court · 5 May 1997',
+                     original_url=WARRANTY_PDF,context='This case concerned a defective commercial vehicle and repeated repairs. It does not establish that a workshop caused new damage.')
         result.append(dict(p,id=f'B{len(result)+1}'))
         if len(result)==4:break
     state='ready' if checked==len(blocks) else 'partial' if checked else 'unavailable'
