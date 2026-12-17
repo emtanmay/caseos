@@ -45,16 +45,35 @@
 .archive h3{margin:0 0 6px;color:#322765}
 .archive article{border-left:4px solid #7566bb}
 .archive a{display:inline-block;margin-top:10px}
-</style></head><body><header><a href="/" class="logo">caseos<b>.</b></a><span class="muted">Indian legal guide</span><div class="header-right"><label class="sr" for="language">Voice and listening language</label><select id="language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी / Hinglish</option><option value="bn-IN">বাংলা</option><option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option><option value="mr-IN">मराठी</option><option value="gu-IN">ગુજરાતી</option><option value="kn-IN">ಕನ್ನಡ</option><option value="ml-IN">മലയാളം</option><option value="pa-IN">ਪੰਜਾਬੀ</option><option value="ur-IN">اردو</option></select><div class="mode" aria-label="Report detail"><button id="simple" aria-pressed="true">Simple</button><button id="court" aria-pressed="false">Court</button></div></div></header><main><section id="entry"><div class="hero"><div class="eyebrow">Your rights, made clearer</div><h1>Know where you stand.</h1><p class="muted">Tell us what happened. No legal knowledge needed.</p></div><div class="journey" aria-label="Your preparation journey"><span class="current"><b>1</b>Your story</span><i></i><span><b>2</b>Guide</span><i></i><span><b>3</b>Evidence</span></div><div class="panel"><h3>Which situation sounds like yours?</h3><div class="roles" id="roles"><button class="role" data-role="defence" aria-pressed="false">🛡️ <strong>Someone accused me / sent a notice</strong><br><small>Defence</small></button><button class="role" data-role="claim" aria-pressed="false">🤝 <strong>Someone cheated or wronged me</strong><br><small>Claim or victim</small></button><button class="role" data-role="prevention" aria-pressed="false">✅ <strong>I want to check my rights before acting</strong><br><small>Prevention</small></button></div><label for="story"><strong>Tell your story in your own words</strong></label><textarea id="story" class="story" maxlength="12000" placeholder="For example: My landlord won't return my ₹20,000 deposit…"></textarea><div class="actions"><button class="secondary" id="mic">🎙 Speak</button><button class="secondary" id="photo">📷 Read a photo</button><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden><button class="secondary" id="clearStory">Clear</button></div><p class="muted"><small>Basic help keeps typed stories local. Personalised analysis sends your story and answers to Gemini with consent. Voice may use your browser's speech service. Photo reading sends the selected image to Gemini only after consent. Avoid sensitive details.</small></p><p id="inputStatus" role="status" class="muted"></p><details id="buckets"><summary>Not sure where to start? Explore 8 everyday issues</summary><div class="tiles" id="tiles"></div><div id="subtopics" class="actions" aria-label="Choose a more specific issue"></div><p class="muted"><small>Optional: we try to recognize your issue automatically. Regional-language detection is limited; choose a tile if needed.</small></p></details><div id="follow" hidden><h3>Help us understand your situation</h3><div id="questions"></div><p id="progress" class="muted" role="status">0 of 3 answered · All questions are optional</p><label for="amount">Amount involved (optional, ₹)</label><input id="amount" type="number" min="0" max="1000000000000" step="0.01" placeholder="e.g. 20000" style="width:100%;padding:10px;border:1px solid #b9c9c0;border-radius:10px;margin:6px 0 12px"></div><button class="primary" id="personal">Analyse my situation →</button><section id="consult" style="scroll-margin-top:20px;margin-top:14px"></section><button id="go" class="secondary" style="margin-top:12px">Get basic help without sharing my story</button><details class="library"><summary>Search the judgment library without AI</summary><p>Describe an issue above. CaseOS uses your story to select public court records. Only file ranges go to the archive. Leave out names and contact details.</p><button class="secondary" id="findLocal">Find case passages</button><div id="libraryResults" aria-live="polite"></div></details><p id="status" role="status"></p></div><p class="muted" style="text-align:center"><small>Research guidance, not a lawyer or a prediction. For immediate danger, seek local emergency help.</small></p></section><section id="report" hidden><div class="report-head"><div><div class="eyebrow">Your situation guide</div><h2 id="reportTitle" tabindex="-1"></h2><p class="muted" id="reportSub"></p></div><div class="actions"><button class="secondary" id="newCase">← New situation</button><button class="secondary" id="print">Print / PDF</button></div></div><div id="blocks"></div></section></main><footer><a href="/workspace">Open professional workspace</a> · <a href="https://nalsa.gov.in/legal-aid/" target="_blank" rel="noopener noreferrer">Free legal aid</a><p>CaseOS does not verify current statutory applicability or guarantee outcomes.</p></footer><script>
+#follow,#consult,#consent{scroll-margin-top:20px;overflow-wrap:anywhere}
+#consult h2,#follow h2{margin:0 0 8px}
+#consult label{display:block;font-weight:650;margin:18px 0}
+#consult .story{display:block;margin-top:7px;min-height:82px;font-weight:400;line-height:1.45}
+#consult .summary{padding:12px 15px;background:#f1f6fa;border-radius:10px}
+#consult .summary p{white-space:pre-wrap;margin:4px 0}
+#consult .primary,#backStory,#cancelConsent{margin-top:12px}
+#consent{border:1px solid var(--line);border-radius:14px;padding:16px}
+#consent h3{margin-top:0}
+</style></head><body><header><a href="/" class="logo">caseos<b>.</b></a><span class="muted">Indian legal guide</span><div class="header-right"><label class="sr" for="language">Voice and listening language</label><select id="language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी / Hinglish</option><option value="bn-IN">বাংলা</option><option value="ta-IN">தமிழ்</option><option value="te-IN">తెలుగు</option><option value="mr-IN">मराठी</option><option value="gu-IN">ગુજરાતી</option><option value="kn-IN">ಕನ್ನಡ</option><option value="ml-IN">മലയാളം</option><option value="pa-IN">ਪੰਜਾਬੀ</option><option value="ur-IN">اردو</option></select><div class="mode" aria-label="Report detail"><button id="simple" aria-pressed="true">Simple</button><button id="court" aria-pressed="false">Court</button></div></div></header><main><section id="entry"><div class="hero"><div class="eyebrow">Your rights, made clearer</div><h1>Know where you stand.</h1><p class="muted">Tell us what happened. No legal knowledge needed.</p></div><div class="journey" aria-label="Your preparation journey"><span class="current"><b>1</b>Your story</span><i></i><span><b>2</b>Details</span><i></i><span><b>3</b>Guide</span></div><div class="panel"><div id="storyStep"><h3>Which situation sounds like yours?</h3><div class="roles" id="roles"><button class="role" data-role="defence" aria-pressed="false">🛡️ <strong>Someone accused me / sent a notice</strong><br><small>Defence</small></button><button class="role" data-role="claim" aria-pressed="false">🤝 <strong>Someone cheated or wronged me</strong><br><small>Claim or victim</small></button><button class="role" data-role="prevention" aria-pressed="false">✅ <strong>I want to check my rights before acting</strong><br><small>Prevention</small></button></div><label for="story"><strong>Tell your story in your own words</strong></label><textarea id="story" class="story" maxlength="12000" placeholder="For example: My landlord won't return my ₹20,000 deposit…"></textarea><div class="actions"><button class="secondary" id="mic">🎙 Speak</button><button class="secondary" id="photo">📷 Read a photo</button><input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden><button class="secondary" id="clearStory">Clear</button></div><p class="muted"><small>Basic help keeps typed stories local. Personalised analysis sends your story and answers to Gemini with consent. Voice may use your browser's speech service. Photo reading sends the selected image to Gemini only after consent. Avoid sensitive details.</small></p><p id="inputStatus" role="status" class="muted"></p><details id="buckets"><summary>Not sure where to start? Explore 8 everyday issues</summary><div class="tiles" id="tiles"></div><div id="subtopics" class="actions" aria-label="Choose a more specific issue"></div><p class="muted"><small>CaseOS tries to recognise your issue automatically. Choose a topic if it misses yours.</small></p></details><button class="primary" id="personal">Continue to questions →</button>
+<div id="consent" hidden><h3 tabindex="-1">Share your story for personalised questions?</h3>
+<p>CaseOS sends your story and any answers you submit to Google Gemini. Remove names, contact details, IDs and confidential information first.</p>
+<p>Case providers receive general topics and possible law references only.</p>
+<button class="primary" id="agree">Share my story and show questions →</button>
+<button class="secondary" id="cancelConsent">Go back</button></div>
+<button id="go" class="secondary" style="margin-top:12px">Get basic help without sharing my story</button><details class="library"><summary>Search the judgment library without AI</summary><p>Describe an issue above. CaseOS uses your story to select public court records. Only file ranges go to the archive. Leave out names and contact details.</p><button class="secondary" id="findLocal">Find case passages</button><div id="libraryResults" aria-live="polite"></div></details></div>
+<div id="follow" hidden><h2 tabindex="-1">A few more details</h2><p>Answer any questions that apply. You can leave the rest blank.</p><div id="questions"></div><p id="progress" class="muted" role="status">0 of 3 answered · All questions are optional</p><label for="amount">Amount involved (optional, ₹)</label><input id="amount" type="number" min="0" max="1000000000000" step="0.01" placeholder="e.g. 20000" style="width:100%;padding:10px;border:1px solid #b9c9c0;border-radius:10px;margin:6px 0 12px"><button class="primary" id="makeBasic">Skip questions and get basic help →</button></div>
+<section id="consult" hidden></section>
+<button class="secondary" id="backStory" hidden>← Back to my story</button>
+<p id="status" role="status"></p></div><p class="muted" style="text-align:center"><small>Research guidance, not a lawyer or a prediction. For immediate danger, seek local emergency help.</small></p></section><section id="report" hidden><div class="report-head"><div><div class="eyebrow">Your situation guide</div><h2 id="reportTitle" tabindex="-1"></h2><p class="muted" id="reportSub"></p></div><div class="actions"><button class="secondary" id="newCase">← New situation</button><button class="secondary" id="print">Print / PDF</button></div></div><div id="blocks"></div></section></main><footer><a href="/workspace">Open professional workspace</a> · <a href="https://nalsa.gov.in/legal-aid/" target="_blank" rel="noopener noreferrer">Free legal aid</a><p>CaseOS does not verify current statutory applicability or guarantee outcomes.</p></footer><script>
 'use strict';
 const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 const groups=[['police','🛡️','Police & Safety',['criminal']],['money','💳','Money & Scams',['cyber','cheque','loan','contract']],['home','🏠','Home & Land',['builder','rent','property']],['family','👪','Family & Marriage',['family']],['shopping','🛍️','Shopping & Services',['insurance','consumer','dealer']],['job','💼','Job & Business',['salary','contract']],['roads','🚘','Roads & Vehicles',['road','dealer']],['government','🏛️','Government & Civic',['civic']]];
-let topics={},role='',bucket='',chosenTopic='',answers={},stage=0,busy=false,recognition=null,run=0,translationConsent=false;const questions=['Are the police involved?','Is money involved?','Do you have written proof?'];
+let topics={},role='',bucket='',chosenTopic='',answers={},busy=false,recognition=null,run=0,translationConsent=false;const questions=['Are the police involved?','Is money involved?','Do you have written proof?'];
 const aliases={criminal:['maar','police','thana','fir','notice from police','झगड़ा','गिरफ्तारी'],salary:['tankhwa','salary nahi','pagar','तनख्वाह'],rent:['kiraya','makaan','deposit','kirayedar'],family:['shaadi','talak','bachche','पति','पत्नी'],road:['chalan','challan','गाड़ी'],property:['zameen','jameen','virasat'],cyber:['paise kat','online scam','dhokha','upi'],consumer:['paise wapas','refund nahi'],builder:['flat','builder'],cheque:['check bounce'],civic:['sarkari','municipal'],loan:['udhaar','karz']};
 function pressed(node,on){node.setAttribute('aria-pressed',String(on))}function chooseBucket(id){bucket=id;chosenTopic='';document.querySelectorAll('.tile').forEach(x=>pressed(x,x.dataset.bucket===id));const sub=$('subtopics');sub.replaceChildren();const group=groups.find(g=>g[0]===id);if(group&&group[3].length>1)for(const k of group[3]){const b=el('button',topics[k]?.label||k,'chip');pressed(b,false);b.onclick=()=>{chosenTopic=k;Array.from(sub.children).forEach(x=>pressed(x,x===b));};sub.append(b)}}
 for(const [id,icon,name] of groups){const b=el('button',null,'tile');b.dataset.bucket=id;pressed(b,false);b.append(el('span',icon),el('strong',name));b.onclick=()=>{chooseBucket(bucket===id?'':id);};$('tiles').append(b)}
 document.querySelectorAll('.role').forEach(b=>b.onclick=()=>{role=b.dataset.role;document.querySelectorAll('.role').forEach(x=>pressed(x,x===b));});
-questions.forEach((q,i)=>{const r=el('div',null,'question');r.append(el('span',q));const c=el('div',null,'actions');['Yes','No','Not sure'].forEach(v=>{const b=el('button',v,'chip');pressed(b,false);b.onclick=()=>{answers[i]=v;$('progress').textContent=Object.keys(answers).length+' of 3 answered · All questions are optional';Array.from(c.children).forEach(x=>pressed(x,x===b));};c.append(b)});r.append(c);$('questions').append(r)});
+questions.forEach((q,i)=>{const r=el('div',null,'question');r.append(el('span',q));const c=el('div',null,'actions');['Yes','No','Not sure'].forEach(v=>{const b=el('button',v,'chip');pressed(b,false);b.onclick=()=>{answers[i]=v;updateBasicLabel();$('progress').textContent=Object.keys(answers).length+' of 3 answered · All questions are optional';Array.from(c.children).forEach(x=>pressed(x,x===b));};c.append(b)});r.append(c);$('questions').append(r)});
 function mode(court){document.body.classList.toggle('court',court);pressed($('court'),court);pressed($('simple'),!court)}$('simple').onclick=()=>mode(false);$('court').onclick=()=>mode(true);
 async function api(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let d;try{d=await r.json()}catch{throw Error('Service returned an unreadable response.')}if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Request could not be completed.');return d}
 const ready=fetch('/api/topics').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>topics=d).catch(()=>{$('inputStatus').textContent='Topic service unavailable. Try refreshing.'});
@@ -63,10 +82,43 @@ if(candidates.includes('dealer')&&/\b(car|vehicle|bike|gaadi|dealership)\b/.test
 const words=' '+story.replace(/[^a-z0-9]+/g,' ')+' ';
 let scores=candidates.map(k=>[k,[...(topics[k]?.terms||[]),...(aliases[k]||[])].reduce((n,t)=>n+((/^[a-z0-9]+$/i.test(t)?words.includes(' '+t.toLowerCase()+' '):story.includes(t.toLowerCase()))?(t.includes(' ')?3:1):0),0)]).sort((a,b)=>b[1]-a[1]);return scores[0]&&(scores[0][1]>0||group&&group[3].length===1)?scores[0][0]:null}
 function amount(){const v=$('amount').value;return v!==''&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=1e12?new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(v)):null}
-$('go').onclick=async()=>{if(busy)return;await ready;if(!$('story').value.trim()&&!bucket){$('status').textContent='Tell us what happened, or choose an everyday issue.';return}if(!stage && ($('story').value.trim().length<90 || !detect())){stage=1;$('follow').hidden=false;$('go').textContent='See my situation guide →';$('status').textContent='Answer any of these checks, or skip them and continue.';$('follow').scrollIntoView({behavior:'smooth',block:'nearest'});return}const topic=detect();if(!topic){$('buckets').open=true;$('status').textContent='We could not identify your issue reliably. Tap the closest everyday tile and specific issue.';return}busy=true;const token=++run;$('go').disabled=true;$('status').textContent='Searching real judgments from both providers…';$('status').prepend(el('span',null,'busy'));try{const d=await api('/api/understand',{topic,use_ai:true});if(token===run)render(topic,d)}catch(e){if(token===run)render(topic,{matches:[],evidence:[],findings:[],questions:topics[topic]?.questions||[],route:topics[topic]?.route||'',notice:'Research unavailable: '+e.message,providers:{}})}finally{busy=false;$('go').disabled=false;$('status').textContent=''}};
+function storyReady(){
+ if(recognition){recognition.stop();$('inputStatus').textContent='Check the transcript before continuing.';return false}
+ if($('photo').disabled){$('inputStatus').textContent='Wait for the photo text, then check it before continuing.';return false}
+ return true;
+}
+function updateBasicLabel(){
+ $('makeBasic').textContent=Object.keys(answers).length||$('amount').value?'Get my basic guide →':'Skip questions and get basic help →';
+}
+$('amount').oninput=updateBasicLabel;
+$('go').onclick=()=>{
+ if(busy||!storyReady())return;
+ if(!$('story').value.trim()&&!bucket){statusText.textContent='Tell us what happened, or choose an everyday issue.';return}
+ showStep('follow');
+};
+$('makeBasic').onclick=async()=>{
+ if(busy||$('follow').hidden)return;
+ busy=true;
+ const token=++run;
+ $('makeBasic').disabled=true;
+ try{
+ await ready;
+ if(token!==run)return;
+ const topic=detect();
+ if(!topic){
+   showStep('storyStep');$('buckets').open=true;
+   statusText.textContent='Choose the closest issue and a topic, then try basic help again.';
+   $('buckets').scrollIntoView({block:'center'});return
+ }
+ statusText.textContent='Looking for related judgments…';
+ try{const d=await api('/api/understand',{topic,use_ai:true});if(token===run)render(topic,d)}
+ catch(e){if(token===run)render(topic,{matches:[],evidence:[],findings:[],questions:topics[topic]?.questions||[],route:topics[topic]?.route||'',notice:'Research unavailable. '+e.message,providers:{}})}
+ if(token===run)statusText.textContent='';
+ }finally{if(token===run){busy=false;$('makeBasic').disabled=false}}
+};
 $('clearStory').onclick=()=>{$('story').value='';$('inputStatus').textContent=''};
-$('mic').onclick=()=>{if(recognition){recognition.stop();return}const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){$('inputStatus').textContent='Voice input is not supported in this browser. Try Chrome or type instead.';return}if(!confirm('Your browser may send microphone audio to its speech recognition service. Continue?'))return;recognition=new S();recognition.lang=$('language').value;recognition.interimResults=false;recognition.continuous=true;recognition.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)$('story').value=($('story').value+' '+e.results[i][0].transcript).trim().slice(0,12000)};recognition.onerror=()=>{$('inputStatus').textContent='Speech recognition unavailable. Type instead.'};recognition.onend=()=>{recognition=null;$('mic').textContent='🎙 Speak'};try{recognition.start();$('mic').textContent='■ Stop speaking'}catch{recognition=null;$('inputStatus').textContent='Could not start microphone.'}};
-$('photo').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>2000000){$('inputStatus').textContent='Use a JPEG, PNG or WebP photo under 2 MB.';return}if(!confirm('Send this photo to Gemini for text recognition? Redact names, addresses, IDs and other confidential information first. Provider data handling applies.'))return;$('photo').disabled=true;$('inputStatus').textContent='Reading photo…';try{const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(f)});const d=await api('/api/read-photo',{data,mime:f.type,consent:true});$('story').value=($('story').value+'\n'+d.text).trim().slice(0,12000);$('inputStatus').textContent='Photo text added. Check it against the original and remove confidential details.'}catch(e){$('inputStatus').textContent=e.message}finally{$('photo').disabled=false}};
+$('mic').onclick=()=>{if(recognition){recognition.stop();return}const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){$('inputStatus').textContent='Voice input is not supported in this browser. Try Chrome or type instead.';return}if(!confirm('Your browser may send microphone audio to its speech recognition service. Continue?'))return;recognition=new S();recognition.lang=$('language').value;recognition.interimResults=false;recognition.continuous=true;recognition.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)$('story').value=($('story').value+' '+e.results[i][0].transcript).trim().slice(0,12000);$('story').dispatchEvent(new Event('input'))};recognition.onerror=()=>{$('inputStatus').textContent='Speech recognition unavailable. Type instead.'};recognition.onend=()=>{recognition=null;$('mic').textContent='🎙 Speak'};try{recognition.start();$('mic').textContent='■ Stop speaking'}catch{recognition=null;$('inputStatus').textContent='Could not start microphone.'}};
+$('photo').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>2000000){$('inputStatus').textContent='Use a JPEG, PNG or WebP photo under 2 MB.';return}if(!confirm('Send this photo to Gemini for text recognition? Redact names, addresses, IDs and other confidential information first. Provider data handling applies.'))return;$('photo').disabled=true;$('inputStatus').textContent='Reading photo…';try{const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(f)});const d=await api('/api/read-photo',{data,mime:f.type,consent:true});$('story').value=($('story').value+'\n'+d.text).trim().slice(0,12000);$('story').dispatchEvent(new Event('input'));$('inputStatus').textContent='Photo text added. Check it against the original and remove confidential details.'}catch(e){$('inputStatus').textContent=e.message}finally{$('photo').disabled=false}};
 function href(url){try{const u=new URL(url);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}}function link(title,url){const u=href(url);if(!u)return el('span','Source link unavailable');const a=el('a',title);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
 function block(n,title,cls=''){const b=el('section',null,'block '+cls),h=el('div',null,'block-head'),listen=el('button','🔊 Listen','listen'),body=el('div');h.append(el('span',String(n),'num'),el('h2',title),listen);b.append(h,body);listen.onclick=async()=>{if(!('speechSynthesis'in window)){alert('Speech playback is not supported in this browser.');return}if(speechSynthesis.speaking){speechSynthesis.cancel();return}let text=(title+'. '+body.innerText).slice(0,9500),lang=$('language').value;listen.disabled=true;try{if(lang!=='en-IN'){if(!translationConsent){translationConsent=confirm('Translate this potentially personal research block using Gemini? The selected block text, including any displayed amount, will be sent to the provider.');if(!translationConsent)return}const d=await api('/api/translate',{text,language:lang,consent:true});text=d.text}const u=new SpeechSynthesisUtterance(text);u.lang=lang;const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.split('-')[0]===lang.split('-')[0]);if(lang!=='en-IN'&&!v){alert('No matching regional speech voice is installed. Install the language voice on your device.');return}if(v)u.voice=v;u.rate=.92;speechSynthesis.speak(u)}catch(e){alert(e.message)}finally{listen.disabled=false}};b.dataset.step=n;$('blocks').append(b);return body}
 const risk={criminal:['criminal',[['Maximum jail term','Not established'],['Possible fine','Not established'],['Bail / arrest','Needs notice and offence review']]],money:['money',[['Money or asset involved','Not provided'],['Court order risk','Depends on relief and documents'],['Settlement','May be possible if eligible']]],family:['family',[['Maintenance range','Not established'],['Custody','Child welfare and circumstances need review'],['Mediation','Ask about suitability and safety']]],consumer:['consumer',[['Refund / compensation','Not established'],['Possible forum','Needs eligibility and jurisdiction review'],['Documents','Keep invoices and written complaints']]],hybrid:['hybrid',[['Criminal track','Offence and procedure not established'],['Money recovery track','Amount and remedy not established']]]};
@@ -75,39 +127,120 @@ const b2=block(2,'What to do next');const steps=role==='defence'?['Keep the noti
 const b3=block(3,'Similar past cases'),split=el('div',null,'split'),ev=new Map((d.evidence||[]).map(e=>[e.id,e]));for(const [cls,label,cat] of [['win','What made people get relief','relief_factor'],['loss','What made people lose or get penalised','adverse_factor']]){const x=el('div',null,cls);x.append(el('h3',label));const findings=(d.findings||[]).filter(f=>f.category===cat&&f.evidence_ids?.length&&f.evidence_ids.every(id=>ev.get(id)?.evidence_type==='Judgment text (machine extracted)'));if(!findings.length)x.append(el('p','No supported judicial reasons available yet.'));for(const f of findings){const p=el('p',f.claim);p.append(' ');for(const id of f.evidence_ids){const a=el('a',id+' ');a.href='#evidence-'+id;a.onclick=()=>{const target=document.getElementById('evidence-'+id);if(target)target.closest('details').open=true;};p.append(a)}x.append(p)}split.append(x)}b3.append(split,el('p',d.notice||'Research evidence only.','muted'));const other=(d.findings||[]).filter(f=>!['relief_factor','adverse_factor'].includes(f.category));if(other.length){const dt=el('details');dt.append(el('summary','Other source-backed AI observations (unverified)'));for(const f of other){const p=el('p',f.claim+' ');for(const id of f.evidence_ids||[]){const a=el('a',id+' ');a.href='#evidence-'+id;a.onclick=()=>{const target=document.getElementById('evidence-'+id);if(target)target.closest('details').open=true;};p.append(a)}dt.append(p)}b3.append(dt)}const cases=el('details');cases.open=false;cases.append(el('summary',(d.matches||[]).length+' related judgments · view sources'));const list=el('div');for(const c of d.matches||[]){const row=el('div',null,'case');row.append(el('strong',c.title),el('div',[c.court,c.decision_date,c.disposal?'Reported outcome: '+c.disposal:null].filter(Boolean).join(' · '),'muted'),link('Open source',c.url));const related=(d.evidence||[]).filter(e=>e.case_id===c.id);row.append(el('span',related.length?' Evidence retrieved':' Listing only','badge'));list.append(row)}if(!d.matches?.length)list.append(el('p','No cases retrieved. No examples have been invented.'));cases.append(list);b3.append(cases);const sources=el('details');sources.open=false;sources.append(el('summary','Original evidence passages · '+ev.size));for(const e of ev.values()){const row=el('div',null,'case');row.id='evidence-'+e.id;row.append(el('strong',e.id+' · '+e.title),el('div',e.evidence_type+(e.page!=null?' · page '+e.page:''),'muted'),el('blockquote',e.text),link('Open original source',e.pdf_url||e.html_url),el('small',' '+(e.attribution||'')));sources.append(row)}b3.append(sources);const diagnostics=el('details',null,'court-only');diagnostics.append(el('summary','Research coverage and search terms'),el('p',JSON.stringify(d.providers||{})),el('p',(d.queries||[]).join(' / ')));b3.append(diagnostics);
 const b4=block(4,'Prepare your evidence');for(const q of d.questions||[]){const label=el('label',null,'check'),check=el('input');check.type='checkbox';label.append(check,el('span',q));b4.append(label)}b4.append(el('p','Keep originals. Do not edit evidence or share sensitive records unnecessarily.','muted'));
 const b5=block(5,'Fast & free paths','shortcut');function route(title,desc,url){const a=link('',url);a.className='route';a.append(el('strong',title+' ↗'),el('span',desc));b5.append(a)}route('Free legal aid · 15100','NALSA / State or District Legal Services Authority. Eligibility applies.','https://nalsa.gov.in/legal-aid/');if(type!=='criminal')route('Lok Adalat / mediation','Ask whether your dispute is eligible. Voluntary settlement is not guaranteed; non-compoundable offences are excluded.','https://nalsa.gov.in/faqs/');if(topic==='road')route('Virtual Courts','Check whether your traffic challan is supported before paying or contesting.','https://vcourts.gov.in/');if(topic==='cyber')route('Cybercrime reporting · 1930','Report financial fraud promptly through the official portal.','https://cybercrime.gov.in/');route('e-Filing and court assistance','Check court participation, filing requirements and local e-Sewa assistance.','https://filing.ecourts.gov.in/');b5.append(el('p','These are routes to check, not a determination that your case qualifies.','muted'));trackEvidence();window.scrollTo(0,0);$('reportTitle').focus()}
-$('newCase').onclick=()=>{++run;if('speechSynthesis'in window)speechSynthesis.cancel();if(recognition)recognition.stop();$('report').hidden=true;$('entry').hidden=false;$('blocks').replaceChildren();$('story').value='';$('amount').value='';$('follow').hidden=true;stage=0;answers={};$('progress').textContent='0 of 3 answered · All questions are optional';role='';chooseBucket('');document.querySelectorAll('.role,.chip').forEach(x=>pressed(x,false));$('go').textContent='Get basic help without sharing my story';$('inputStatus').textContent='';translationConsent=false;window.scrollTo(0,0)};$('print').onclick=()=>window.print();
-let consultRun=0,context=null;
+$('newCase').onclick=()=>{++run;if('speechSynthesis'in window)speechSynthesis.cancel();if(recognition)recognition.stop();$('report').hidden=true;$('entry').hidden=false;$('blocks').replaceChildren();$('story').value='';$('amount').value='';$('follow').hidden=true;answers={};$('progress').textContent='0 of 3 answered · All questions are optional';role='';chooseBucket('');document.querySelectorAll('.role,.chip').forEach(x=>pressed(x,false));$('go').textContent='Get basic help without sharing my story';$('inputStatus').textContent='';translationConsent=false;window.scrollTo(0,0)};$('print').onclick=()=>window.print();
+let consultRun=0,guideVersion=0;
 const panel=$('consult'),statusText=$('status');
-function invalidate(){consultRun++;context=null;panel.replaceChildren();$('personal').disabled=false}
-$('story').addEventListener('input',invalidate);
+function focusStep(node){
+ const title=node.querySelector('h2,h3');
+ title.focus({preventScroll:true});
+ node.scrollIntoView({block:'start'});
+}
+function showStep(id){
+ const details=id!=='storyStep';
+ for(const k of ['storyStep','follow','consult'])$(k).hidden=k!==id;
+ $('backStory').hidden=!details;
+ $('consent').hidden=true;
+ $('personal').hidden=false;
+ statusText.textContent='';
+ document.querySelectorAll('.journey span').forEach((node,i)=>{
+   node.classList.toggle('current',i===Number(details));
+   node.classList.toggle('done',details&&i===0);
+ });
+ if(details)focusStep($(id));
+}
+function backToStory(){
+ ++run;++guideVersion;busy=false;
+ $('makeBasic').disabled=false;
+ panel.dispatchEvent(new Event('cancel'));
+ showStep('storyStep');
+ $('story').focus();
+}
+$('backStory').onclick=backToStory;
+function invalidate(){
+ ++consultRun;++run;++guideVersion;busy=false;
+ panel.oncancel=null;panel.replaceChildren();
+ $('agree').disabled=$('go').disabled=$('makeBasic').disabled=false;
+ $('agree').textContent='Share my story and show questions →';
+ $('personal').textContent='Continue to questions →';
+ showStep('storyStep');
+}
+function storyChanged(){
+ invalidate();
+ answers={};$('amount').value='';
+ $('progress').textContent='0 of 3 answered · All questions are optional';
+ document.querySelectorAll('#questions .chip').forEach(b=>pressed(b,false));
+ updateBasicLabel();
+}
+$('story').addEventListener('input',storyChanged);
+$('clearStory').addEventListener('click',storyChanged);
 $('language').addEventListener('change',invalidate);
-document.querySelectorAll('.role,#clearStory').forEach(b=>b.addEventListener('click',invalidate));
-let guideVersion=0;
+document.querySelectorAll('.role').forEach(b=>b.addEventListener('click',invalidate));
 function button(label,fn){let b=el('button',label,'secondary');b.onclick=fn;return b}
-$('personal').onclick=async()=>{
+$('personal').onclick=()=>{
+ if(!storyReady())return;
  const story=$('story').value.trim();
  if(story.length<8||story.length>6000){statusText.textContent='Describe what happened in 8–6,000 characters.';return}
- if(!confirm('Share this story and your follow-up answers with CaseOS and Google Gemini for analysis? Remove names, contact details, IDs and confidential information first. CaseOS automatically sends general topic phrases and possible law references to case providers. Your story is excluded from these searches.'))return;
- invalidate();let token=consultRun;
- let data={story,role:role||'general',language:$('language').value,consent:true};
- $('personal').disabled=true;statusText.textContent='Reading your account and identifying missing facts…';
- try{
- let v=await api('/api/intake',data);if(token!==consultRun)return;
- statusText.textContent='';context=data;panel.append(el('h2','What I understood'),el('p',v.issue));
- let fields=v.questions.map(q=>{let l=el('label',q),t=el('textarea',null,'story');t.style.minHeight='62px';t.maxLength=450;t.placeholder='Optional · omit identifying details';l.append(t);panel.append(l);return [q,t]});
- data.hints=v.hints||[];data.sections=v.sections||[];
- let search=button('Update with my answers →',()=>{data.answers=fields.filter(([q,t])=>t.value.trim()).map(([q,t])=>q+' '+t.value).join('\n').slice(0,2400);analyse(search,data,token)});
- search.className='primary';panel.append(el('small','Optional • add answers to improve the comparison.'),search);
- statusText.textContent='Finding similar judgments and checking the wording of possible provisions…';
- await analyse(search,data,token);if(token===consultRun)statusText.textContent='';
- }catch(e){statusText.textContent=e.message+' You can still use topic search.'}finally{$('personal').disabled=false}
+ if(panel.childElementCount){showStep('consult');return}
+ statusText.textContent='';
+ $('personal').hidden=true;$('consent').hidden=false;focusStep($('consent'));
+};
+$('cancelConsent').onclick=()=>{invalidate();$('personal').focus()};
+$('agree').onclick=async()=>{
+ if($('consent').hidden||$('agree').disabled||!storyReady())return;
+ const token=++consultRun;
+ const data={story:$('story').value.trim(),role:role||'general',language:$('language').value,consent:true};
+ $('agree').disabled=$('go').disabled=true;
+ $('agree').textContent='Preparing your questions…';
+ let v;
+ try{v=await api('/api/intake',data)}
+ catch{v={}}
+ finally{if(token===consultRun){
+   $('agree').disabled=$('go').disabled=false;
+   $('agree').textContent='Share my story and show questions →';
+ }}
+ if(token!==consultRun)return;
+ const prompts=Array.isArray(v?.questions)?v.questions.filter(q=>typeof q==='string'&&q.trim()).slice(0,3):[];
+ if(!prompts.length)prompts.push('When did this happen, and in which state?','What documents or messages do you have?','What outcome would help you?');
+ data.hints=v?.hints||[];data.sections=v?.sections||[];
+ const title=el('h2','A few more details');title.tabIndex=-1;
+ panel.replaceChildren(title,el('p','Answer any questions that apply. You can leave the rest blank.'));
+ if(v?.issue){
+   const summary=el('div',null,'summary');
+   summary.append(el('strong','What we understood'),el('p',v.issue));panel.append(summary);
+ }else panel.append(el('p','Personalised questions are unavailable. These general questions can still help.','muted'));
+ const fields=prompts.map((q,i)=>{
+   const l=el('label',q),t=el('textarea',null,'story');
+   t.id='detail-'+i;t.maxLength=450;t.rows=2;t.placeholder='Your answer (optional)';
+   t.oninput=updateLabel;l.append(t);panel.append(l);return [q,t];
+ });
+ const search=button('',async()=>{
+   if(search.disabled||panel.hidden||token!==consultRun)return;
+   const answers=fields.filter(([,t])=>t.value.trim()).map(([q,t])=>q.slice(0,500)+'\n'+t.value.trim()).join('\n\n');
+   for(const [,t] of fields)t.readOnly=true;
+   const request=analyse(search,{...data,answers},token);
+   const version=guideVersion;
+   await request;
+   if(version===guideVersion)unlock();
+ });
+ function updateLabel(){
+   search.textContent=fields.some(([,t])=>t.value.trim())?'Create my guide with these answers →':'Skip questions and create my guide →';
+ }
+ function unlock(){
+   for(const [,t] of fields)t.readOnly=false;
+   search.disabled=false;updateLabel();
+ }
+ panel.oncancel=unlock;
+ updateLabel();search.className='primary';
+ panel.append(el('small','Leave out names, contact details and private IDs. Your answers go to Gemini only when you create your guide.'),search);
+ $('personal').textContent='Return to my questions →';
+ showStep('consult');
 };
 async function analyse(btn,data,token){
  if(data.story!==$('story').value.trim()){invalidate();statusText.textContent='Story changed. Start a fresh analysis.';return}
  if(token!==consultRun)return;
- let old=btn.textContent;btn.disabled=true;btn.textContent='Searching judgments and comparing evidence…';
+ const version=++guideVersion;let old=btn.textContent;btn.disabled=true;btn.textContent='Searching judgments and comparing evidence…';
  try{
- const version=++guideVersion,v=await api('/api/guide',data);if(token!==consultRun||version!==guideVersion)return;
+ const v=await api('/api/guide',data);if(token!==consultRun||version!==guideVersion)return;
  $('entry').hidden=true;$('report').hidden=false;$('blocks').replaceChildren();$('reportTitle').textContent='Your personalised guide';$('reportSub').textContent='AI research draft · Verify with an advocate. Search coverage is incomplete.';
  let a=block(1,v.fallback?'Basic preparation only':'Where you stand');a.append(el('p',v.answer),el('p',v.uncertainty,'notice'));
  a.append(el('h3','What could be alleged against you?'),el('small','Possible provisions and protections • partial review only. Confirm dates, amendments and local law with an advocate.'));
@@ -139,12 +272,12 @@ async function analyse(btn,data,token){
  let details=el('details');details.append(el('summary','Inspect external passages'));for(let e of v.sources.filter(x=>!x.id.startsWith('L')&&x.kind!=='archive'))details.append(link(e.title+' · page '+e.page,e.pdf_url),el('blockquote',e.text),el('small',e.attribution));c.append(details);
  let proof=block(4,'Evidence to gather');for(let x of v.proof){let l=el('label',null,'check'),i=el('input');i.type='checkbox';l.append(i,el('span',x));proof.append(l)}
  let last=block(5,'Continue your consultation','shortcut'),t=el('textarea',null,'story');t.placeholder='Add facts or ask another question · no private details';t.maxLength=600;
- let more=button('Update my guide',()=>{if(!t.value.trim())return t.focus();let answers=(data.answers||'')+'\n'+v.next+'\n'+t.value;if(answers.length>3000)return alert('Please consolidate the details using Edit answers.');analyse(more,{...data,answers},token)});
- last.append(button('Refresh research',e=>analyse(e.currentTarget,data,token)),el('p',v.next),t,el('small','Updates share your answers with Gemini and refresh the automatic case search.'),el('div'),more,button('Answer specific questions',()=>{$('report').hidden=true;$('entry').hidden=false;panel.scrollIntoView()}),link(' Free legal aid ↗','https://nalsa.gov.in/'));
+ let more=button('Update my guide',()=>{if(!t.value.trim())return t.focus();let answers=(data.answers||'')+'\n'+v.next+'\n'+t.value;if(answers.length>3000)return alert('Shorten your message or select Edit my answers.');analyse(more,{...data,answers},token)});
+ last.append(button('Refresh research',e=>analyse(e.currentTarget,data,token)),el('p',v.next),t,el('small','Updates share your answers with Gemini and refresh the automatic case search.'),el('div'),more,button('Edit my answers',()=>{++guideVersion;$('report').hidden=true;$('entry').hidden=false;showStep('consult')}),link(' Free legal aid ↗','https://nalsa.gov.in/'));
  trackEvidence();window.scrollTo(0,0);$('reportTitle').focus()
- }catch(e){if(token===consultRun)alert('Could not finish the guide. Your story is still here. Retry or keep a timeline, original records and any notice dates ready for an advocate.')}finally{btn.disabled=false;btn.textContent=old}
+ }catch(e){if(token===consultRun&&version===guideVersion)alert('Could not finish the guide. Your story is still here. Retry or keep a timeline, original records and any notice dates ready for an advocate.')}finally{if(version===guideVersion){btn.disabled=false;btn.textContent=old}}
 }
-$('newCase').addEventListener('click',invalidate);
+$('newCase').addEventListener('click',storyChanged);
 
 const gathered=new Set();
 function trackEvidence(){
